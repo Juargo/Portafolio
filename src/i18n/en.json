@@ -12,6 +12,7 @@
     "servicio": "service",
     "trayectoria": "career",
     "skills": "skills",
+    "contacto": "contact",
     "skip": "Skip to content",
     "langLabel": "Language",
     "sectionsLabel": "Sections"
@@ -100,6 +101,13 @@
     "eyebrow": "skills",
     "title": "Technologies I master",
     "meta": "Where I'm heading"
+  },
+  "contacto": {
+    "eyebrow": "contact",
+    "title": "Have a project in mind?",
+    "texto": "Tell me what you need and I'll reply with the next steps. I work with small businesses that want their first web application.",
+    "cta": "Send me an email",
+    "redes": "Find me on"
   },
   "estado": {
     "idea": "Idea",

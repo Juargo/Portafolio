@@ -12,6 +12,7 @@
     "servicio": "servicio",
     "trayectoria": "trayectoria",
     "skills": "skills",
+    "contacto": "contacto",
     "skip": "Ir al contenido",
     "langLabel": "Idioma",
     "sectionsLabel": "Secciones"
@@ -100,6 +101,13 @@
     "eyebrow": "skills",
     "title": "Tecnologías que domino",
     "meta": "Hacia dónde voy"
+  },
+  "contacto": {
+    "eyebrow": "contacto",
+    "title": "¿Tienes un proyecto en mente?",
+    "texto": "Cuéntame qué necesitas y te respondo con los próximos pasos. Trabajo con pymes que quieren su primera aplicación web.",
+    "cta": "Escríbeme un correo",
+    "redes": "Encuéntrame en"
   },
   "estado": {
     "idea": "Idea",

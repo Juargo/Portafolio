@@ -27,8 +27,8 @@ Supuestos:
 |---|---|---|---|---|
 | T1 | S1, S7 | inline | hecho | 0d5781e |
 | T2 | S2, S7 | inline | hecho | a74555d |
-| T3 | S3, S7 | inline | hecho | este commit |
-| T4 | S4, S5, S6, S7 | inline | pendiente | — |
+| T3 | S3, S7 | inline | hecho | 013ae7d |
+| T4 | S4, S5, S6, S7 | inline | hecho | este commit |
 | T5 | — | inline | pendiente | — |
 
 - T1: íconos SVG y fila "Tecnologías con las que trabajo" en el hero.

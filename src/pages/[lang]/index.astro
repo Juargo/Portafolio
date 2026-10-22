@@ -8,6 +8,7 @@ import Servicio from '../../components/Servicio.astro';
 import Timeline from '../../components/Timeline.astro';
 import Skills from '../../components/Skills.astro';
 import SobreMi from '../../components/SobreMi.astro';
+import Contacto from '../../components/Contacto.astro';
 import { useTranslations, byLang } from '../../i18n';
 import { getMilestones } from '../../lib/progress';
 import { GH_PROGRESS_TOKEN } from 'astro:env/server';
@@ -25,7 +26,7 @@ const t = useTranslations(lang);
 
 /** Secciones presentes en esta página, en orden. Numeran el encabezado y
  *  alimentan la navegación, así nunca hay anclas muertas ni saltos de número. */
-const sections = ['sobre-mi', 'skills', 'ahora', 'servicio', 'trayectoria'] as const;
+const sections = ['sobre-mi', 'skills', 'ahora', 'servicio', 'trayectoria', 'contacto'] as const;
 const n = (id: (typeof sections)[number]) => sections.indexOf(id) + 1;
 
 const proyectos = await Promise.all(
@@ -65,8 +66,8 @@ const etapas = byLang(await getCollection('trayectoria'), lang)
       lede={t.ahora.lede}
     />
     <div class="cards">
-      {proyectos.map((proyecto) => (
-        <ProjectCard lang={lang} {...proyecto} />
+      {proyectos.map((proyecto, i) => (
+        <ProjectCard lang={lang} numero={i + 1} {...proyecto} />
       ))}
     </div>
   </section>
@@ -89,6 +90,11 @@ const etapas = byLang(await getCollection('trayectoria'), lang)
       lede={t.trayectoria.lede}
     />
     <Timeline etapas={etapas} />
+  </section>
+
+  <section id="contacto" class="wrap stack section">
+    <SectionHeading n={n('contacto')} eyebrow={t.contacto.eyebrow} title={t.contacto.title} />
+    <Contacto lang={lang} />
   </section>
 </Base>
 

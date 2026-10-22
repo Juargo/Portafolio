@@ -6,6 +6,8 @@ import type { MilestoneProgress } from '../lib/progress';
 
 interface Props {
   lang: Locale;
+  /** Posición en la página (01, 02, 03), calculada al renderizar. */
+  numero: number;
   titulo: string;
   estado: 'idea' | 'diseno' | 'desarrollo' | 'publicado';
   nota?: string;
@@ -17,7 +19,7 @@ interface Props {
   milestones?: MilestoneProgress[] | null;
 }
 
-const { lang, titulo, estado, nota, descripcion, stack, enlace, repo, milestones } = Astro.props;
+const { lang, numero, titulo, estado, nota, descripcion, stack, enlace, repo, milestones } = Astro.props;
 const t = useTranslations(lang);
 const estadoLabel = nota ? `${t.estado[estado]} · ${nota}` : t.estado[estado];
 
@@ -48,8 +50,11 @@ const barras = (milestones ?? []).map((m) => ({
 ---
 
 <article class="card stack">
-  <p class="estado" data-estado={estado}>
-    <span class="dot" aria-hidden="true"></span>{estadoLabel}
+  <p class="top">
+    <span class="numero" aria-hidden="true">{String(numero).padStart(2, '0')}</span>
+    <span class="estado" data-estado={estado}>
+      <span class="dot" aria-hidden="true"></span>{estadoLabel}
+    </span>
   </p>
   <h3>{titulo}</h3>
   <p class="muted desc">{descripcion}</p>
@@ -101,6 +106,19 @@ const barras = (milestones ?? []).map((m) => ({
     background: var(--nebula-dark);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .numero {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--lavender);
   }
 
   .estado {

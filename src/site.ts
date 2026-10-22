@@ -1,3 +1,5 @@
+import type { TechIcon } from './icons/tech';
+
 /**
  * Datos del sitio. Los enlaces de correo, GitHub y LinkedIn aparecen solos en el pie; uno vacío no se muestra.
  */
@@ -7,6 +9,9 @@ export const site = {
   github: 'https://github.com/Juargo',
   linkedin: 'https://www.linkedin.com/in/jorge-retamal-aburto-a9552060/',
 } as const;
+
+/** Tecnologías del hero (Reunión 011): las que ya figuran en el servicio y en las skills. */
+export const heroStack: TechIcon[] = ['angular', 'typescript', 'nodedotjs', 'postgresql', 'mysql', 'mariadb', 'docker', 'cypress'];
 
 export const locales = ['es', 'en'] as const;
 export type Locale = (typeof locales)[number];

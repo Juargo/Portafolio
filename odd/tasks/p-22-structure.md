@@ -28,8 +28,8 @@ Supuestos:
 | T1 | S1, S7 | inline | hecho | 0d5781e |
 | T2 | S2, S7 | inline | hecho | a74555d |
 | T3 | S3, S7 | inline | hecho | 013ae7d |
-| T4 | S4, S5, S6, S7 | inline | hecho | este commit |
-| T5 | — | inline | pendiente | — |
+| T4 | S4, S5, S6, S7 | inline | hecho | 00bf031 |
+| T5 | — | inline | hecho | este commit |
 
 - T1: íconos SVG y fila "Tecnologías con las que trabajo" en el hero.
 - T2: sección "Sobre mí" con 4 cifras.
@@ -45,3 +45,5 @@ Ruta: todo inline; ninguna tarea tiene motivo de escritor delegado (sin unidades
 - **L2** Jorge: "Quiero agregar ese botón de dowload CV" → P-23, aparte.
 - **L3** Jorge aprueba el mapa: "Y de acuerdo co la reu 11". Registrado en la Reunión 011.
 - **L4** Jorge elige "1" para Tecnologías: áreas con evidencia.
+- **L5** Verificación: `pnpm build`, `pnpm check` (0 errores) y `pnpm test` (22) en cada tarea. Capturas a 1280 px de todas las secciones. Sin desborde horizontal a 375 px en `/es/` y `/en/` (CDP con espera de carga: scrollWidth 375). Excepción a test-first: cambios de maquetación y contenido sin lógica testeable; se verificó con build y capturas.
+- **L6** Pendiente de Jorge: aprobar los textos de "Sobre mí" y "Contacto" en el PR.

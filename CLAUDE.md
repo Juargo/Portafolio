@@ -31,6 +31,7 @@ Las actas de reunión están en la bóveda de Obsidian, **fuera de este reposito
 - **Reunión 008** — cierre del Sprint 2 (MVP completo) y alcance del Sprint 3 de pulido.
 - **Reunión 009** — cierre del Sprint 3 y alcance del Sprint 4 de contenido (niveles de skills y capturas).
 - **Reunión 010** — avance por todos los milestones de cada repositorio (ADR 0005) y metas de skills en texto en vez de niveles.
+- **Reunión 011** — foto en el hero (P-21), nueva estructura de la página según una referencia (P-22) y botón "Descargar CV" (P-23).
 
 Las decisiones técnicas (arquitectura, herramientas) se registran como ADR en `doc/ADRs/`, dentro del repositorio.
 
@@ -62,6 +63,10 @@ Tipografía **Iosevka** (OFL), pesos 400 y 700, monoespaciada en todo el sitio. 
 
 Las apps de Jorge llevan nombres de estrellas de Andrómeda; de ahí el tema.
 
+**Íconos:** los de tecnologías y redes están en `src/icons/tech.ts`, copiados de Simple Icons (CC0) para no sumar una dependencia, y se dibujan con `TechIcon.astro` en el color del texto. Un ícono nuevo se agrega ahí. Las skills eligen el suyo con el campo `icono`.
+
+**Foto:** `src/assets/images/jorge.png`, recortada a 900×900 con fondo transparente; Astro la sirve en webp.
+
 ---
 
 ## Idiomas
@@ -83,8 +88,14 @@ Las apps de Jorge llevan nombres de estrellas de Andrómeda; de ahí el tema.
 **Sprint 4 en curso: contenido** (15 al 28 oct, 8 pts, Reuniones 009 y 010). Excepción explícita a la regla del post-MVP:
 
 1. **P-20** Avance por todos los milestones de cada repositorio (Reunión 010, ADR 0005). Hecho en código; las barras aparecen cuando los repos tengan milestones con issues.
-2. **P-18** Metas de skills **en texto, sin escala numérica** (Reunión 010): una línea "hacia dónde voy" por skill, en los dos idiomas. Reemplaza a `nivelActual` y `nivelMeta`. Depende de que Jorge escriba las metas.
+2. **P-18** Metas de skills **en texto, sin escala numérica** (Reunión 010): una línea "hacia dónde voy" por skill, en los dos idiomas. El campo opcional `meta` ya existe (P-22) y se muestra en la tarjeta del área; falta que Jorge escriba las metas.
 3. **P-19** Capturas de proyectos: una imagen opcional por proyecto, optimizada y con texto alternativo en los dos idiomas. Depende de que Jorge entregue las capturas; un proyecto sin captura se publica sin imagen.
+
+**Agregado en la Reunión 011** (alcance nuevo; el sprint se decide en el cierre):
+
+- **P-21** Foto en el hero. PR #20.
+- **P-22** Nueva estructura: Sobre mí con cifras reales, Tecnologías que domino (áreas con evidencia, sin barras), proyectos numerados, Servicio, Trayectoria en tarjetas y Contacto. Sin cifras ni testimonios inventados.
+- **P-23** Botón "Descargar CV", secundario en el hero. Espera los PDF en español e inglés.
 
 **Configuración pendiente de P-13** (solo Jorge): `GH_PROGRESS_TOKEN` en Vercel, `VERCEL_DEPLOY_HOOK` en GitHub, y milestones con issues en los repos de Acrux y Mirach (el `repo` ya está cargado). Ver Despliegue.
 

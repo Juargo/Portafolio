@@ -7,6 +7,7 @@
   },
   "nav": {
     "brand": "jorge.dev",
+    "sobre-mi": "about me",
     "ahora": "now",
     "servicio": "service",
     "trayectoria": "career",
@@ -23,6 +24,30 @@
     "ctaSecondary": "See what I'm building now",
     "photoAlt": "Photo of Jorge Retamal smiling, wearing glasses and a beard",
     "stackTitle": "Technologies I work with"
+  },
+  "sobreMi": {
+    "eyebrow": "about me",
+    "title": "I see the whole project, not just the code.",
+    "texto": "I started in support in 2012 and kept adding layers without changing companies: QA, DevOps and development. So when I build an application, I also think about how it is tested, how it ships and how it is maintained once people use it.",
+    "cta": "See my career",
+    "cifras": [
+      {
+        "valor": "14",
+        "label": "years of experience"
+      },
+      {
+        "valor": "{proyectos}",
+        "label": "own projects"
+      },
+      {
+        "valor": "4",
+        "label": "layers: support, QA, DevOps and development"
+      },
+      {
+        "valor": "1",
+        "label": "service: full stack development"
+      }
+    ]
   },
   "ahora": {
     "eyebrow": "now",

@@ -7,6 +7,7 @@
   },
   "nav": {
     "brand": "jorge.dev",
+    "sobre-mi": "sobre mí",
     "ahora": "ahora",
     "servicio": "servicio",
     "trayectoria": "trayectoria",
@@ -23,6 +24,30 @@
     "ctaSecondary": "Ver lo que construyo ahora",
     "photoAlt": "Foto de Jorge Retamal sonriendo, con lentes y barba",
     "stackTitle": "Tecnologías con las que trabajo"
+  },
+  "sobreMi": {
+    "eyebrow": "sobre mí",
+    "title": "Veo el proyecto completo, no solo el código.",
+    "texto": "Empecé en soporte en 2012 y fui sumando capas sin cambiar de empresa: QA, DevOps y desarrollo. Por eso, cuando construyo una aplicación, pienso también en cómo se prueba, cómo se publica y cómo se mantiene cuando ya está en uso.",
+    "cta": "Ver mi trayectoria",
+    "cifras": [
+      {
+        "valor": "14",
+        "label": "años de experiencia"
+      },
+      {
+        "valor": "{proyectos}",
+        "label": "proyectos propios"
+      },
+      {
+        "valor": "4",
+        "label": "capas: soporte, QA, DevOps y desarrollo"
+      },
+      {
+        "valor": "1",
+        "label": "servicio: desarrollo full stack"
+      }
+    ]
   },
   "ahora": {
     "eyebrow": "ahora",

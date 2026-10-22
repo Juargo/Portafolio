@@ -13,6 +13,9 @@ export const site = {
 /** Tecnologías del hero (Reunión 011): las que ya figuran en el servicio y en las skills. */
 export const heroStack: TechIcon[] = ['angular', 'typescript', 'nodedotjs', 'postgresql', 'mysql', 'mariadb', 'docker', 'cypress'];
 
+/** Secciones que pueden aparecer en la página y en la navegación. */
+export type SectionId = 'sobre-mi' | 'ahora' | 'servicio' | 'trayectoria' | 'skills';
+
 export const locales = ['es', 'en'] as const;
 export type Locale = (typeof locales)[number];
 

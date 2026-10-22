@@ -190,6 +190,27 @@ svg {
   color: var(--void);
 }
 
+/* Botón secundario: solo borde, para acciones que no compiten con el correo */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.5rem;
+  color: var(--lavender);
+  font-weight: 700;
+  border: 1px solid var(--lavender);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  color: var(--star);
+  border-color: var(--star);
+}
+
 .btn-quiet {
   display: inline-flex;
   align-items: center;

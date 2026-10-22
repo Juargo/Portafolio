@@ -6,9 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { useTranslations } from '../i18n';
 import { hreflang, site } from '../site';
-import type { Locale } from '../site';
-
-type SectionId = 'ahora' | 'servicio' | 'trayectoria' | 'skills';
+import type { Locale, SectionId } from '../site';
 
 interface Props {
   lang: Locale;

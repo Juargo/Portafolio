@@ -26,8 +26,8 @@ Supuestos:
 | ID | Specs | Ruta | Estado | Commit |
 |---|---|---|---|---|
 | T1 | S1, S7 | inline | hecho | 0d5781e |
-| T2 | S2, S7 | inline | hecho | este commit |
-| T3 | S3, S7 | inline | pendiente | — |
+| T2 | S2, S7 | inline | hecho | a74555d |
+| T3 | S3, S7 | inline | hecho | este commit |
 | T4 | S4, S5, S6, S7 | inline | pendiente | — |
 | T5 | — | inline | pendiente | — |
 

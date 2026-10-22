@@ -98,9 +98,8 @@
   },
   "skills": {
     "eyebrow": "skills",
-    "title": "Where I am and where I'm going",
-    "nivelActual": "Now: {n}/5",
-    "nivelMeta": "Goal: {n}/5"
+    "title": "Technologies I master",
+    "meta": "Where I'm heading"
   },
   "estado": {
     "idea": "Idea",

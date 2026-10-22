@@ -1,6 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { techIcons } from './icons/tech';
+import type { TechIcon } from './icons/tech';
 
 /**
  * Contenido separado del código: editas tu portafolio como notas.
@@ -37,10 +39,10 @@ const skills = defineCollection({
   schema: z.object({
     nombre: z.string(),
     categoria: z.string(),
-    // Niveles postergados (decisión Reunión 003): quedan opcionales.
-    nivelActual: z.number().min(1).max(5).optional(),
-    nivelMeta: z.number().min(1).max(5).optional(),
+    icono: z.enum(Object.keys(techIcons) as [TechIcon, ...TechIcon[]]),
     evidencia: z.array(z.string()).default([]),
+    // Meta en texto, "hacia dónde voy" (P-18, Reunión 010): sin escala numérica.
+    meta: z.string().optional(),
     orden: z.number().default(99),
   }),
 });

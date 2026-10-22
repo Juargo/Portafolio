@@ -1,13 +1,15 @@
 ---
+import TechIcon from './TechIcon.astro';
 import { useTranslations } from '../i18n';
+import type { TechIcon as TechIconName } from '../icons/tech';
 import type { Locale } from '../site';
 
 interface Skill {
   nombre: string;
   categoria: string;
-  nivelActual?: number;
-  nivelMeta?: number;
+  icono: TechIconName;
   evidencia: string[];
+  meta?: string;
   orden: number;
 }
 
@@ -19,54 +21,82 @@ interface Props {
 const { lang, skills } = Astro.props;
 const t = useTranslations(lang);
 
-/** Agrupa por categoría (Reunión 004). Las categorías siguen el orden de su primera skill. */
-const grupos = new Map<string, Skill[]>();
-for (const skill of [...skills].sort((a, b) => a.orden - b.orden)) {
-  grupos.set(skill.categoria, [...(grupos.get(skill.categoria) ?? []), skill]);
-}
-
-// Los niveles son opcionales y hoy van vacíos (Reunión 003); se muestran solo si existen.
-const nivel = (plantilla: string, valor: number) => plantilla.replace('{n}', String(valor));
+/** Una tarjeta por área, sin barras ni porcentajes (Reuniones 010 y 011). */
+const areas = [...skills].sort((a, b) => a.orden - b.orden);
 ---
 
-<div class="grupos">
-  {[...grupos].map(([categoria, items]) => (
-    <section class="grupo stack" aria-label={categoria}>
-      <p class="categoria">{categoria}</p>
-      {items.map((skill) => (
-        <div class="skill stack">
+<ul class="areas">
+  {areas.map((skill) => (
+    <li class="area stack">
+      <div class="head">
+        <span class="icono">
+          <TechIcon icon={skill.icono} size={22} />
+        </span>
+        <div class="stack">
+          <p class="categoria">{skill.categoria}</p>
           <h3>{skill.nombre}</h3>
-          {(skill.nivelActual || skill.nivelMeta) && (
-            <p class="niveles">
-              {skill.nivelActual && <span>{nivel(t.skills.nivelActual, skill.nivelActual)}</span>}
-              {skill.nivelMeta && <span>{nivel(t.skills.nivelMeta, skill.nivelMeta)}</span>}
-            </p>
-          )}
-          {skill.evidencia.length > 0 && (
-            <ul class="evidencia muted">
-              {skill.evidencia.map((item) => <li>{item}</li>)}
-            </ul>
-          )}
         </div>
-      ))}
-    </section>
+      </div>
+      {skill.evidencia.length > 0 && (
+        <ul class="evidencia muted">
+          {skill.evidencia.map((item) => <li>{item}</li>)}
+        </ul>
+      )}
+      {skill.meta && (
+        <p class="meta">
+          <span>{t.skills.meta}:</span> {skill.meta}
+        </p>
+      )}
+    </li>
   ))}
-</div>
+</ul>
 
 <style>
-  .grupos {
+  .areas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .grupo {
+  @media (max-width: 60rem) {
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .areas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .area {
     gap: 1rem;
     min-width: 0;
     padding: 1.5rem;
     background: var(--nebula-dark);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .icono {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--nebula);
+    border: 1px solid var(--border);
+    border-radius: 8px;
   }
 
   .categoria {
@@ -76,19 +106,8 @@ const nivel = (plantilla: string, valor: number) => plantilla.replace('{n}', Str
     color: var(--aurora);
   }
 
-  .skill {
-    gap: 0.5rem;
-  }
-
   h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .niveles {
-    display: flex;
-    gap: 1rem;
-    font-size: var(--fs-small);
-    color: var(--star);
+    font-size: 1.125rem;
   }
 
   .evidencia {
@@ -98,5 +117,16 @@ const nivel = (plantilla: string, valor: number) => plantilla.replace('{n}', Str
     margin: 0;
     padding-left: 1.125rem;
     font-size: 0.9375rem;
+  }
+
+  .meta {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-small);
+  }
+
+  .meta span {
+    color: var(--star);
   }
 </style>

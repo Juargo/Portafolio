@@ -77,8 +77,8 @@ const areas = [...skills].sort((a, b) => a.orden - b.orden);
     gap: 1rem;
     min-width: 0;
     padding: 1.5rem;
-    background: var(--nebula-dark);
-    border: 1px solid var(--border);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
   }
 
@@ -94,16 +94,17 @@ const areas = [...skills].sort((a, b) => a.orden - b.orden);
     flex: none;
     width: 2.75rem;
     height: 2.75rem;
-    color: var(--nebula);
-    border: 1px solid var(--border);
+    color: var(--ink);
+    border: 1px solid var(--line);
     border-radius: 8px;
   }
 
   .categoria {
     font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--aurora);
+    color: var(--ink-soft);
   }
 
   h3 {
@@ -122,11 +123,12 @@ const areas = [...skills].sort((a, b) => a.orden - b.orden);
   .meta {
     margin-top: auto;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--line);
     font-size: var(--fs-small);
   }
 
   .meta span {
-    color: var(--star);
+    color: var(--ink);
+    font-weight: 700;
   }
 </style>

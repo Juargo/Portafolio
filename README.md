@@ -1,6 +1,6 @@
 # Portafolio — Jorge Retamal
 
-Landing page de portafolio personal. Astro + Vercel, bilingüe ES/EN, tema Andrómeda.
+Landing page de portafolio personal. Astro + Vercel, bilingüe ES/EN, con la identidad de la tarjeta de presentación (azul marino y blanco).
 
 ## Correr el proyecto
 
@@ -27,7 +27,7 @@ src/
   pages/
     index.astro        raíz: salta a /es/
     es/index.astro     la landing
-  styles/global.css    tokens Andrómeda y utilidades
+  styles/global.css    tokens de color y utilidades
 ```
 
 **Para agregar un proyecto** no hace falta tocar código: crea un `.md` en
@@ -51,7 +51,7 @@ calza, el build falla y te dice cuál.
 
 ## Sistema visual
 
-Tipografía **Iosevka** (OFL), autoalojada vía `@fontsource/iosevka`, pesos 400 y 700.
+Tipografía **Poppins** (OFL), autoalojada vía `@fontsource/poppins`, pesos 400, 700 y 900.
 
 | Rol | Variable | Hex |
 |---|---|---|

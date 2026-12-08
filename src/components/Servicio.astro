@@ -1,5 +1,5 @@
 ---
-import { useTranslations, mailtoHref } from '../i18n';
+import { useTranslations } from '../i18n';
 import type { Locale } from '../site';
 
 interface Props {
@@ -8,57 +8,77 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Íconos de trazo, uno por servicio y en el mismo orden que `servicio.servicios`:
+// casa con cámara, computador, conversación y ventana con código.
+const iconos = [
+  'M3 11l9-7 9 7M5 10v10h14V10M12 11.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  'M5.5 5h13A1.5 1.5 0 0 1 20 6.5V16H4V6.5A1.5 1.5 0 0 1 5.5 5zM2 20h20M10 10l1.5 1.5L14 9',
+  'M4 5h16v11H9l-5 4zM9 9h6M9 12h4',
+  'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 9h18M10 13l-2 2 2 2M14 13l2 2-2 2',
+];
+
+const servicios = t.servicio.servicios.map((servicio, i) => ({ ...servicio, icono: iconos[i] }));
 ---
 
-<ol class="pasos">
-  {t.servicio.pasos.map((paso) => (
+<ul class="servicios">
+  {servicios.map((servicio) => (
     <li>
-      <strong>{paso.titulo}</strong>
-      <span class="muted">{paso.texto}</span>
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d={servicio.icono} />
+      </svg>
+      <h3>{servicio.titulo}</h3>
+      <p>{servicio.texto}</p>
     </li>
   ))}
-</ol>
-
-<ul class="tags" aria-label={t.servicio.tagsLabel}>
-  {t.servicio.tags.map((tag) => <li class="tag">{tag}</li>)}
 </ul>
 
-<div class="cierre stack">
-  <p>{t.servicio.cierre}</p>
-  <div>
-    <a class="btn" href={mailtoHref(lang)}>{t.servicio.cta}</a>
-  </div>
-</div>
-
 <style>
-  .pasos {
+  .servicios {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (max-width: 48rem) {
-    .pasos {
-      grid-template-columns: 1fr;
+  @media (max-width: 60rem) {
+    .servicios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .pasos li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-    padding: 1.5rem;
-    background: var(--nebula-dark);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+  @media (max-width: 36rem) {
+    .servicios {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
-  .cierre {
-    gap: 1rem;
-    max-width: var(--measure);
+  /* Fichas blancas, como el código QR de la tarjeta. */
+  .servicios li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.375rem;
+    background: var(--ink);
+    color: var(--ground);
+    border-radius: 20px;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  p {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ground-soft);
   }
 </style>

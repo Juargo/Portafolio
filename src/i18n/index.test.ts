@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mailtoHref } from './index';
+import { mailtoHref, whatsappHref } from './index';
 
 describe('mailtoHref', () => {
   it('prefills subject and body in each language', () => {
@@ -13,5 +13,12 @@ describe('mailtoHref', () => {
 
   it('encodes spaces as %20, not +, so mail clients show them as spaces', () => {
     expect(mailtoHref('es')).not.toContain('+');
+  });
+});
+
+describe('whatsappHref', () => {
+  it('opens a chat with the site number and a prefilled greeting in each language', () => {
+    expect(whatsappHref('es')).toBe('https://wa.me/56945581138?text=Hola%20Jorge%2C%20');
+    expect(whatsappHref('en')).toBe('https://wa.me/56945581138?text=Hi%20Jorge%2C%20');
   });
 });

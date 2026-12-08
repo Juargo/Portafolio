@@ -103,8 +103,8 @@ const barras = (milestones ?? []).map((m) => ({
     min-width: 0;
     gap: 0.75rem;
     padding: 1.5rem;
-    background: var(--nebula-dark);
-    border: 1px solid var(--border);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
   }
 
@@ -118,7 +118,7 @@ const barras = (milestones ?? []).map((m) => ({
   .numero {
     font-size: var(--fs-small);
     font-weight: 700;
-    color: var(--lavender);
+    color: var(--ink);
   }
 
   .estado {
@@ -126,17 +126,18 @@ const barras = (milestones ?? []).map((m) => ({
     align-items: center;
     gap: 0.5rem;
     font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--star);
+    color: var(--ink);
   }
 
   .estado[data-estado='idea'] {
-    color: var(--stardust);
+    color: var(--ink-soft);
   }
 
   .estado[data-estado='publicado'] {
-    color: var(--aurora);
+    color: var(--ink);
   }
 
   .dot {
@@ -175,7 +176,7 @@ const barras = (milestones ?? []).map((m) => ({
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    color: var(--lavender);
+    color: var(--ink);
   }
 
   .avance-nombre {
@@ -190,14 +191,14 @@ const barras = (milestones ?? []).map((m) => ({
 
   .track {
     height: 0.5rem;
-    background: var(--border);
+    background: var(--line);
     border-radius: 999px;
     overflow: hidden;
   }
 
   .fill {
     height: 100%;
-    background: var(--aurora);
+    background: var(--ink);
     border-radius: inherit;
   }
 
@@ -207,12 +208,12 @@ const barras = (milestones ?? []).map((m) => ({
 
   .tech {
     font-size: 0.8125rem;
-    color: var(--nebula);
+    color: var(--ink-soft);
   }
 
   .tech:not(:last-child)::after {
     content: ' ·';
-    color: var(--border);
+    color: var(--line);
   }
 
   .links {

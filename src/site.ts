@@ -1,20 +1,30 @@
 import type { TechIcon } from './icons/tech';
 
 /**
- * Datos del sitio. Los enlaces de correo, GitHub y LinkedIn aparecen solos en el pie; uno vacío no se muestra.
+ * Datos del sitio. Los enlaces de correo, GitHub y LinkedIn aparecen solos en la sección Contacto; uno vacío no se muestra.
  */
 export const site = {
   author: 'Jorge Retamal',
   email: 'jorgeretamalaburto@gmail.com',
   github: 'https://github.com/Juargo',
   linkedin: 'https://www.linkedin.com/in/jorge-retamal-aburto-a9552060/',
+  /** Número de WhatsApp en formato internacional, sin `+` ni espacios (lo pide wa.me). */
+  whatsapp: '56945581138',
 } as const;
 
 /** Tecnologías del hero (Reunión 011): las que ya figuran en el servicio y en las skills. */
 export const heroStack: TechIcon[] = ['angular', 'typescript', 'nodedotjs', 'postgresql', 'mysql', 'mariadb', 'docker', 'cypress'];
 
-/** Secciones que pueden aparecer en la página y en la navegación. */
-export type SectionId = 'sobre-mi' | 'skills' | 'ahora' | 'servicio' | 'trayectoria' | 'contacto';
+/** Secciones que pueden aparecer en una página y en la navegación. */
+export type SectionId =
+  | 'servicios'
+  | 'como-trabajo'
+  | 'precios'
+  | 'sobre-mi'
+  | 'skills'
+  | 'ahora'
+  | 'trayectoria'
+  | 'contacto';
 
 export const locales = ['es', 'en'] as const;
 export type Locale = (typeof locales)[number];

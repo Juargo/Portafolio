@@ -1,18 +1,21 @@
 ---
 interface Props {
-  /** Número de orden en la página; se calcula al renderizar, no se escribe a mano. */
-  n: number;
-  eyebrow: string;
+  /** Número de orden en la página; se calcula al renderizar, no se escribe a mano.
+   *  Sin número, el antetítulo va solo (la portada de servicios no numera). */
+  n?: number;
+  eyebrow?: string;
   title: string;
   lede?: string;
 }
 
 const { n, eyebrow, title, lede } = Astro.props;
-const numero = String(n).padStart(2, '0');
+const antetitulo = [n === undefined ? undefined : String(n).padStart(2, '0'), eyebrow]
+  .filter(Boolean)
+  .join(' / ');
 ---
 
 <div class="heading stack">
-  <p class="eyebrow">{numero} / {eyebrow}</p>
+  {antetitulo && <p class="eyebrow">{antetitulo}</p>}
   <h2>{title}</h2>
   {lede && <p class="muted">{lede}</p>}
 </div>

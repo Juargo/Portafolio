@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations, mailtoHref } from '../i18n';
+import photo from '../assets/images/jorge.png';
+import TechIcon from './TechIcon.astro';
+import { techIcons } from '../icons/tech';
+import { heroStack } from '../site';
+import type { Locale } from '../site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="hero">
+  <div class="wrap layout">
+    <div class="stack">
+      <p class="eyebrow">{t.heroPerfil.eyebrow}</p>
+      <h1>{t.heroPerfil.title}</h1>
+      <p class="lede">{t.heroPerfil.lede}</p>
+      <div class="actions">
+        <a class="btn" href={mailtoHref(lang)}>{t.heroPerfil.cta}</a>
+        <a class="btn-quiet" href="#ahora">{t.heroPerfil.ctaSecondary} →</a>
+      </div>
+      <div class="tech stack">
+        <p class="tech-title" id="hero-stack">{t.heroPerfil.stackTitle}</p>
+        <ul class="tech-list" aria-labelledby="hero-stack">
+          {heroStack.map((icon) => (
+            <li><TechIcon icon={icon} label={techIcons[icon].title} size={28} /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="portrait">
+      <Image
+        src={photo}
+        alt={t.heroPerfil.photoAlt}
+        widths={[176, 320, 480, 640]}
+        sizes="(max-width: 48rem) 11rem, 20rem"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Texto a la izquierda y retrato a la derecha; en pantallas angostas, el retrato va arriba. */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 4.5rem 5.5rem;
+  }
+
+  .stack {
+    gap: 1.5rem;
+  }
+
+  /* La foto viene recortada con fondo transparente: va sobre un disco blanco
+     con doble aro, como la insignia de la tarjeta. */
+  .portrait {
+    width: 20rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow:
+      0 0 0 0.5rem var(--ground),
+      0 0 0 0.875rem var(--ink);
+    margin: 0.875rem;
+  }
+
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 48rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      padding-block: 3rem 4.5rem;
+    }
+
+    .portrait {
+      order: -1;
+      width: 11rem;
+    }
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    max-width: 16ch;
+  }
+
+  .tech {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .tech-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink);
+  }
+
+  .tech-list li {
+    display: flex;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+</style>

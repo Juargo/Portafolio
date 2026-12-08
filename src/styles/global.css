@@ -1,43 +1,50 @@
 /* ── Tipografía ──────────────────────────────────────────── */
-/* Iosevka recortada a los caracteres del sitio (scripts/subset-fonts.sh). */
+/* Poppins recortada a los caracteres del sitio (scripts/subset-fonts.sh). */
 @font-face {
-  font-family: 'Iosevka';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/iosevka-400.woff2') format('woff2');
+  src: url('../assets/fonts/poppins-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Iosevka';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/iosevka-700.woff2') format('woff2');
+  src: url('../assets/fonts/poppins-700.woff2') format('woff2');
 }
 
-/* ── Tema Andrómeda ───────────────────────────────────────── */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('../assets/fonts/poppins-900.woff2') format('woff2');
+}
+
+/* ── Identidad de la tarjeta: azul marino y blanco ────────── */
 :root {
+  color-scheme: dark;
+
   /* Superficies */
-  --void: #0b0a14;
-  --nebula-dark: #14132a;
-  --border: #2c2a4a;
-  --divider: #1e1c38;
+  --ground: #16202e;
+  --surface: #1e2a3b;
+  --line: #3a4a63;
+  --line-soft: #26334a;
 
   /* Texto */
-  --lavender: #e8e6f5;
-  --stardust: #9a97b8;
-
-  /* Acentos */
-  --nebula: #8b7cf6;
-  --star: #f2b66d;
-  --aurora: #5ec8c0;
+  --ink: #ffffff;
+  --ink-soft: #b9c4d6;
+  /* Texto secundario sobre fichas blancas */
+  --ground-soft: #33415a;
 
   /* Tipografía */
-  --font: 'Iosevka', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --fs-display: clamp(2rem, 1.2rem + 3.6vw, 3.5rem);
-  --fs-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
-  --fs-h3: 1.375rem;
+  --font: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-display: clamp(2rem, 1.1rem + 3.8vw, 3.75rem);
+  --fs-h2: clamp(1.5rem, 1.15rem + 1.6vw, 2.25rem);
+  --fs-h3: 1.25rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
 
@@ -45,7 +52,7 @@
   --measure: 65ch;
   --gutter: 1.5rem;
   --max: 65rem;
-  --radius: 10px;
+  --radius: 16px;
 }
 
 *,
@@ -56,6 +63,12 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--line) var(--ground);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ground);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,8 +85,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--void);
-  color: var(--lavender);
+  background: var(--ground);
+  color: var(--ink);
   font-family: var(--font);
   font-size: var(--fs-body);
   line-height: 1.6;
@@ -87,6 +100,16 @@ h3 {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Como en la tarjeta: títulos gruesos y en mayúsculas. */
+h1,
+h2 {
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 p {
@@ -95,18 +118,19 @@ p {
 }
 
 a {
-  color: var(--nebula);
+  color: var(--ink);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--star);
+  color: var(--ink);
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--aurora);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -132,31 +156,33 @@ svg {
 
 .section {
   padding-block: 3.5rem;
-  border-top: 1px solid var(--divider);
+  border-top: 1px solid var(--line-soft);
   gap: 1.75rem;
 }
 
 .eyebrow {
-  color: var(--aurora);
+  color: var(--ink-soft);
   font-size: var(--fs-small);
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .lede {
-  color: var(--stardust);
+  color: var(--ink-soft);
   font-size: 1.125rem;
 }
 
 .muted {
-  color: var(--stardust);
+  color: var(--ink-soft);
 }
 
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--nebula);
-  color: var(--void);
+  background: var(--ink);
+  color: var(--ground);
   font-weight: 700;
   padding: 0.75rem 1.25rem;
   z-index: 10;
@@ -164,7 +190,7 @@ svg {
 
 .skip-link:focus {
   left: 0;
-  color: var(--void);
+  color: var(--ground);
 }
 
 /* Botón principal: alto mínimo 44px para toque cómodo */
@@ -174,20 +200,26 @@ svg {
   justify-content: center;
   min-height: 44px;
   padding: 0.625rem 1.5rem;
-  background: var(--nebula);
-  color: var(--void);
+  background: var(--ink);
+  color: var(--ground);
   font-weight: 700;
   font-family: inherit;
-  border: 1px solid var(--nebula);
-  border-radius: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
 }
 
+/* Al pasar el cursor se invierte: de ficha blanca a contorno. */
 .btn:hover,
 .btn:focus-visible {
-  background: var(--star);
-  border-color: var(--star);
-  color: var(--void);
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 /* Botón secundario: solo borde, para acciones que no compiten con el correo */
@@ -198,17 +230,22 @@ svg {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.625rem 1.5rem;
-  color: var(--lavender);
+  color: var(--ink);
   font-weight: 700;
-  border: 1px solid var(--lavender);
-  border-radius: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
 }
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  color: var(--star);
-  border-color: var(--star);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .btn-quiet {
@@ -216,7 +253,7 @@ svg {
   align-items: center;
   min-height: 44px;
   padding: 0.625rem 0.25rem;
-  text-decoration: none;
+  font-weight: 700;
 }
 
 /* Fichas de tecnología */
@@ -230,9 +267,9 @@ svg {
 }
 
 .tag {
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.125rem 0.875rem;
   font-size: var(--fs-small);
-  color: var(--lavender);
+  color: var(--ink);
 }

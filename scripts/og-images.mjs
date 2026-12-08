@@ -12,38 +12,36 @@ import { locales, site } from '../src/site.ts';
 const root = resolve(import.meta.dirname, '..');
 const chrome =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const font = (weight) => pathToFileURL(join(root, `src/assets/fonts/iosevka-${weight}.woff2`)).href;
+const font = (weight) => pathToFileURL(join(root, `src/assets/fonts/poppins-${weight}.woff2`)).href;
+const logo = pathToFileURL(join(root, 'src/assets/images/logo.png')).href;
 const escape = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const template = (t) => `<!doctype html>
 <html><head><meta charset="utf-8"><style>
-  @font-face { font-family: 'Iosevka'; font-weight: 400; src: url('${font(400)}') format('woff2'); }
-  @font-face { font-family: 'Iosevka'; font-weight: 700; src: url('${font(700)}') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 400; src: url('${font(400)}') format('woff2'); }
+  @font-face { font-family: 'Poppins'; font-weight: 900; src: url('${font(900)}') format('woff2'); }
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 72px 88px;
-    background-color: #0b0a14;
-    background-image:
-      radial-gradient(3px 3px at 88% 18%, #e8e6f5 50%, transparent 51%),
-      radial-gradient(2px 2px at 79% 36%, #9a97b8 50%, transparent 51%),
-      radial-gradient(4px 4px at 93% 54%, #f2b66d 50%, transparent 51%),
-      radial-gradient(2px 2px at 84% 74%, #9a97b8 50%, transparent 51%),
-      radial-gradient(3px 3px at 96% 86%, #8b7cf6 50%, transparent 51%);
-    background-repeat: no-repeat;
-    font-family: 'Iosevka', monospace; color: #e8e6f5;
-    border-bottom: 8px solid #8b7cf6;
+    display: grid; grid-template-columns: 1fr 360px; grid-template-rows: 502px; align-items: center; gap: 56px;
+    padding: 64px 80px;
+    background-color: #16202e;
+    font-family: 'Poppins', sans-serif; color: #ffffff;
   }
-  .brand { font-size: 32px; font-weight: 700; letter-spacing: 0.04em; }
-  .eyebrow { font-size: 30px; color: #5ec8c0; margin-bottom: 28px; }
-  h1 { font-size: 76px; font-weight: 700; line-height: 1.1; max-width: 22ch; }
-  .author { font-size: 30px; color: #9a97b8; }
+  .text { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .brand { font-size: 30px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+  .eyebrow { font-size: 24px; color: #b9c4d6; margin-bottom: 24px; }
+  h1 { font-size: 64px; font-weight: 900; line-height: 1.05; text-transform: uppercase; }
+  .author { font-size: 28px; color: #b9c4d6; }
+  img { display: block; width: 360px; height: 345px; }
 </style></head><body>
-  <p class="brand">${escape(t.nav.brand)}</p>
-  <div><p class="eyebrow">${escape(t.hero.eyebrow)}</p><h1>${escape(t.hero.title)}</h1></div>
-  <p class="author">${escape(site.author)}</p>
+  <div class="text">
+    <p class="brand">${escape(t.nav.brand)}</p>
+    <div><p class="eyebrow">${escape(t.hero.eyebrow)}</p><h1>${escape(t.hero.title)}</h1></div>
+    <p class="author">${escape(site.author)}</p>
+  </div>
+  <img src="${logo}" alt="">
 </body></html>`;
 
 const outDir = join(root, 'public/og');
@@ -71,19 +69,23 @@ try {
     writeFileSync(page, template(t));
     const url = pathToFileURL(page).href;
     await send('Page.navigate', { url });
-    // Espera a que cargue la página nueva y su fuente: sin Iosevka la imagen
-    // sale con la de respaldo.
+    // Espera a que cargue la página nueva, su fuente y el logo, y a que se
+    // pinte: sin Poppins la imagen sale con la fuente de respaldo, y si el
+    // logo no terminó de decodificarse la captura sale dañada.
     const { result } = await send('Runtime.evaluate', {
       expression: `new Promise((resolve) => {
         const ready = () => location.href === ${JSON.stringify(url)} && document.readyState === 'complete';
-        const wait = () => (ready() ? document.fonts.ready.then(() => resolve(document.fonts.check('700 76px Iosevka'))) : setTimeout(wait, 50));
+        const wait = () => (ready() ? document.fonts.ready.then(() => Promise.all([...document.images].map((img) => img.decode()))).then(() => new Promise((painted) => requestAnimationFrame(() => requestAnimationFrame(painted)))).then(() => resolve(document.fonts.check('900 64px Poppins'))) : setTimeout(wait, 50));
         wait();
       })`,
       awaitPromise: true,
       returnByValue: true,
     });
-    if (!result.value) throw new Error(`Iosevka no cargó en ${lang}.html`);
-    const shot = await send('Page.captureScreenshot', { format: 'png' });
+    if (!result.value) throw new Error(`Poppins no cargó en ${lang}.html`);
+    const shot = await send('Page.captureScreenshot', {
+      format: 'png',
+      clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 },
+    });
     writeFileSync(join(outDir, `${lang}.png`), Buffer.from(shot.data, 'base64'));
     console.log(`public/og/${lang}.png`);
   }

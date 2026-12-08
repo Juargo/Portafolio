@@ -1,6 +1,6 @@
 ---
-import iosevka400 from '../assets/fonts/iosevka-400.woff2?url';
-import iosevka700 from '../assets/fonts/iosevka-700.woff2?url';
+import poppins400 from '../assets/fonts/poppins-400.woff2?url';
+import poppins900 from '../assets/fonts/poppins-900.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -14,17 +14,26 @@ interface Props {
   altLang?: Locale;
   /** Secciones presentes en la página, para la navegación. */
   sections?: SectionId[];
+  /** Ruta de la página dentro del idioma (`''` es la portada, `'dev/'` el perfil). */
+  path?: string;
+  /** Título y descripción propios; sin ellos, los de la portada. */
+  title?: string;
+  description?: string;
+  /** Enlace a la otra página del sitio, al final de la navegación. */
+  pageLink?: { href: string; label: string };
 }
 
-const { lang, altLang, sections } = Astro.props;
+const { lang, altLang, sections, path = '', pageLink } = Astro.props;
 const t = useTranslations(lang);
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 /** Versiones de esta página por idioma; el español es la opción por defecto. */
 const alternates = [lang, ...(altLang ? [altLang] : [])].map((code) => ({
   hreflang: hreflang[code],
-  href: new URL(`/${code}/`, Astro.site).href,
+  href: new URL(`/${code}/${path}`, Astro.site).href,
 }));
-const xDefault = new URL('/es/', Astro.site).href;
+const xDefault = new URL(`/es/${path}`, Astro.site).href;
 /** Imagen para compartir en redes, una por idioma (scripts/og-images.mjs). */
 const ogImage = new URL(`/og/${lang}.png`, Astro.site).href;
 ---
@@ -34,20 +43,20 @@ const ogImage = new URL(`/og/${lang}.png`, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preload" href={iosevka400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={iosevka700} as="font" type="font/woff2" crossorigin />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <link rel="preload" href={poppins400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={poppins900} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0b0a14" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#16202e" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.author} />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={t.meta.locale} />
     <meta property="og:image" content={ogImage} />
@@ -56,10 +65,12 @@ const ogImage = new URL(`/og/${lang}.png`, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Marca que hay JavaScript antes de pintar: así el menú del celular nace cerrado sin parpadeo. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
-    <Header lang={lang} altLang={altLang} sections={sections} />
+    <Header lang={lang} altLang={altLang} sections={sections} path={path} pageLink={pageLink} />
     <main id="main">
       <slot />
     </main>

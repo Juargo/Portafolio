@@ -1,23 +1,41 @@
 {
   "meta": {
+    "title": "Jorge Retamal — Tecnología para tu casa y tu negocio",
+    "description": "Cámaras, wifi, computadores y páginas web en Santiago, Chile. Voy a tu casa o negocio, lo dejo funcionando y te lo explico todo.",
+    "locale": "es_CL",
+    "ogImageAlt": "Tarjeta de jorge.dev: tecnología para tu casa y tu negocio, en Santiago, Chile."
+  },
+  "metaPerfil": {
     "title": "Jorge Retamal — Desarrollador full stack",
     "description": "Desarrollador full stack en Santiago de Chile. 14 años de experiencia en soporte, QA, DevOps y desarrollo. Disponible para proyectos freelance.",
-    "locale": "es_CL",
     "ogImageAlt": "Tarjeta de jorge.dev: Jorge Retamal, desarrollador full stack en Santiago, Chile. Construyo productos web de punta a punta."
   },
   "nav": {
     "brand": "jorge.dev",
+    "servicios": "servicios",
+    "como-trabajo": "cómo trabajo",
+    "precios": "precios",
     "sobre-mi": "sobre mí",
     "ahora": "ahora",
-    "servicio": "servicio",
     "trayectoria": "trayectoria",
     "skills": "skills",
     "contacto": "contacto",
     "skip": "Ir al contenido",
     "langLabel": "Idioma",
-    "sectionsLabel": "Secciones"
+    "sectionsLabel": "Secciones",
+    "perfil": "perfil de desarrollador",
+    "inicio": "servicios",
+    "menu": "Abrir menú"
   },
   "hero": {
+    "eyebrow": "Santiago, Chile",
+    "title": "Tecnología para tu casa y tu negocio.",
+    "lede": "Cámaras, wifi, computadores y páginas web. Voy a tu casa o negocio, lo dejo funcionando y te lo explico todo.",
+    "cta": "Escríbeme un WhatsApp",
+    "ctaSecondary": "Ver los servicios",
+    "logoAlt": "Logo: Jorge Tech lo resuelve"
+  },
+  "heroPerfil": {
     "eyebrow": "// desarrollador full stack · Santiago, Chile",
     "title": "Construyo productos web de punta a punta.",
     "lede": "14 años creciendo dentro de una misma empresa: soporte, QA, DevOps y desarrollo. Hoy construyo mis propios proyectos y tomo proyectos freelance.",
@@ -45,8 +63,8 @@
         "label": "capas: soporte, QA, DevOps y desarrollo"
       },
       {
-        "valor": "1",
-        "label": "servicio: desarrollo full stack"
+        "valor": "4",
+        "label": "servicios para casas y negocios"
       }
     ]
   },
@@ -56,41 +74,83 @@
     "lede": "Proyectos propios, en distintas etapas."
   },
   "servicio": {
-    "eyebrow": "servicio",
-    "title": "Desarrollo full stack para tu proyecto",
-    "lede": "Ayudo a pymes a tener su primera aplicación web: desde entender lo que necesitas hasta dejarla publicada y funcionando.",
+    "eyebrow": "servicios",
+    "title": "¿En qué te puedo ayudar?",
+    "servicios": [
+      {
+        "titulo": "Casas y negocios más seguros",
+        "texto": "Instalo cámaras, cerraduras y timbres inteligentes, sensores de movimiento y enchufes que controlas desde el celular. Para casas y negocios."
+      },
+      {
+        "titulo": "Computadores y celulares como nuevos",
+        "texto": "¿Tu computador o celular está lento o sin espacio? Lo limpio, lo ordeno y, si hace falta, le pongo más memoria o un disco más rápido."
+      },
+      {
+        "titulo": "Ayuda con la tecnología",
+        "texto": "Te acompaño con tus trámites por internet y dejo funcionando tu teléfono, televisor, impresora o cualquier aparato."
+      },
+      {
+        "titulo": "Páginas web y aplicaciones a medida",
+        "texto": "Hago la página web de tu negocio y aplicaciones hechas para lo que necesitas: llevar tus ventas, tu inventario o tus reservas."
+      }
+    ]
+  },
+  "comoTrabajo": {
+    "eyebrow": "cómo trabajo",
+    "title": "Yo lo planifico y yo lo hago",
+    "paso": "Paso {n}",
+    "listo": "¡Listo!",
     "pasos": [
       {
-        "titulo": "Entender tu negocio.",
-        "texto": "Conversamos lo que necesitas y lo bajamos a funcionalidades concretas, sin jerga técnica."
+        "titulo": "Me cuentas qué necesitas",
+        "texto": "Me escribes por WhatsApp y coordinamos una visita. Reviso tu casa o negocio y veo qué hace falta."
       },
       {
-        "titulo": "Diseñar y construir.",
-        "texto": "Interfaz y sistema completo, frontend y backend, probado antes de entregarlo."
+        "titulo": "Planifico y te cotizo",
+        "texto": "Te entrego un plan de acción y un presupuesto: los productos cotizados y, aparte, el valor de mi servicio."
       },
       {
-        "titulo": "Publicar.",
-        "texto": "La dejo en internet, con su dominio y lista para que tus clientes la usen."
-      },
-      {
-        "titulo": "Acompañarte después.",
-        "texto": "Mantenimiento y soporte cuando la aplicación ya está en uso."
+        "titulo": "Lo instalo y te lo explico",
+        "texto": "Yo mismo hago el trabajo, sin terceros. Lo dejo funcionando y te enseño a usarlo."
       }
     ],
-    "tagsLabel": "Tecnologías y prácticas",
-    "tags": [
-      "Angular",
-      "Node.js",
-      "TypeScript",
-      "PostgreSQL",
-      "MySQL",
-      "MariaDB",
-      "Despliegue en la nube",
-      "Pruebas automatizadas"
+    "notaFuerte": "Los productos no están incluidos en el servicio.",
+    "nota": "Cámaras, routers, discos y otros equipos van en el presupuesto como un ítem aparte, y a eso se suma el valor de mi trabajo."
+  },
+  "precios": {
+    "eyebrow": "precios",
+    "title": "Precios de mis servicios",
+    "lede": "Estos precios son solo por mi trabajo. Los productos (cámaras, routers, discos y otros equipos) se cotizan aparte.",
+    "items": [
+      {
+        "servicio": "Servicio de instalación de cámaras y casa inteligente",
+        "precio": "Desde $25.000"
+      },
+      {
+        "servicio": "Servicio de mantención de computadores y celulares",
+        "precio": "Desde $20.000"
+      },
+      {
+        "servicio": "Servicio de ayuda con la tecnología",
+        "precio": "Desde $15.000"
+      },
+      {
+        "servicio": "Servicio de páginas web y aplicaciones",
+        "precio": "Desde $150.000"
+      }
     ],
-    "cierre": "¿Tienes una idea para tu negocio? Cuéntamela por correo y te respondo con los próximos pasos.",
-    "cta": "Escríbeme un correo",
-    "contactLabel": "Contacto"
+    "diagnostico": {
+      "label": "Servicio de diagnóstico",
+      "precio": "$10.000",
+      "texto": "Gratis si apruebas el plan de acción y presupuesto."
+    }
+  },
+  "quienSoy": {
+    "eyebrow": "sobre mí",
+    "title": "Quién te va a ayudar",
+    "texto": "Soy Jorge Retamal. Llevo más de 10 años resolviendo problemas usando tecnología: empecé en soporte en 2012 y fui sumando QA, DevOps y desarrollo. Esa experiencia es la que pongo al servicio de tu casa o tu negocio.",
+    "cta": "Ver mi perfil de desarrollador",
+    "fotoAlt": "Foto de Jorge Retamal sonriendo, con lentes y barba"
   },
   "trayectoria": {
     "eyebrow": "trayectoria",
@@ -104,6 +164,14 @@
   },
   "contacto": {
     "eyebrow": "contacto",
+    "title": "¿Qué necesitas resolver?",
+    "texto": "Cuéntame qué necesitas y te respondo con los próximos pasos. Atiendo casas y negocios en Santiago.",
+    "cta": "Escríbeme un WhatsApp",
+    "redes": "Encuéntrame en",
+    "correo": "Correo"
+  },
+  "contactoPerfil": {
+    "eyebrow": "contacto",
     "title": "¿Tienes un proyecto en mente?",
     "texto": "Cuéntame qué necesitas y te respondo con los próximos pasos. Trabajo con pymes que quieren su primera aplicación web.",
     "cta": "Escríbeme un correo",
@@ -116,8 +184,7 @@
     "publicado": "Publicado"
   },
   "footer": {
-    "rights": "Hecho en Santiago, Chile",
-    "email": "correo"
+    "rights": "Hecho en Santiago, Chile"
   },
   "mailto": {
     "subject": "Proyecto freelance",

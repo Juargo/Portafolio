@@ -4,14 +4,14 @@
 
 Landing page de portafolio personal de Jorge Retamal. Su objetivo doble:
 
-1. **Conseguir clientes freelance.** Esa es la audiencia principal, no reclutadores. El servicio que se ofrece es uno solo: **desarrollo full stack**.
+1. **Conseguir clientes freelance.** Esa es la audiencia principal, no reclutadores. Desde el 7 dic 2026 la sección Servicios ofrece **cuatro servicios para casas y negocios**, escritos en lenguaje simple: seguridad y domótica, computadores y celulares, ayuda con la tecnología, y páginas web y aplicaciones a medida. Desde el 8 dic 2026 la portada (`/es/`, `/en/`) es de servicios: hero con el logo gigante, Servicios, Cómo trabajo, Precios, Sobre mí y Contacto por **WhatsApp** (+56 9 4558 1138). Skills, proyectos y trayectoria pasaron al **perfil de desarrollador** (`/es/dev/`, `/en/dev/`), que sigue usando correo. Diseño de referencia: el canvas https://claude.ai/artifact/W2iXSXHRYshAewaRMkj1UL (escritorio y celular). **Falta registrar estos cambios (servicios, precios, WhatsApp y la página nueva) en una reunión.**
 2. **Servir de guía propia** sobre los proyectos y skills que tiene y los que quiere mejorar.
 
 El relato central es una carrera de **14 años en una sola empresa (Zweicom, 2012–2026)**, contada como capas de responsabilidad que se suman —soporte, QA, DevOps, desarrollo— y no como empleos sueltos.
 
 **Stack:** Astro + Vercel, sitio estático, bilingüe ES/EN.
 **Referencia de estructura:** https://pasho.dev/ (página lineal, sin menú, fondo oscuro).
-**Contacto:** solo correo (`mailto:`). No hay formulario ni backend, y el MVP no los lleva.
+**Contacto:** WhatsApp (`wa.me`) en la portada y correo (`mailto:`) en el perfil de desarrollador. El número está en `src/site.ts`. No hay formulario ni backend, y el MVP no los lleva.
 
 ---
 
@@ -43,7 +43,7 @@ El proyecto se lleva con **Agile**: cada tanda de trabajo se decide en una reuni
 
 **El contenido no se escribe en los componentes.** Un proyecto, una etapa de la trayectoria o una skill se agregan creando un `.md` en `src/content/`. Un texto de interfaz se agrega a `src/i18n/es.json`. Si estás por escribir una cadena en español dentro de un `.astro`, va en el JSON: de lo contrario el inglés queda sin traducir.
 
-**Las secciones se declaran una sola vez.** `src/pages/[lang]/index.astro` (una sola página para los dos idiomas) tiene un arreglo `sections` que numera los encabezados y alimenta la navegación. Agregar una sección significa agregarla ahí; así nunca hay anclas muertas ni saltos de numeración.
+**Las secciones se declaran una sola vez.** Cada página (`src/pages/[lang]/index.astro`, la portada de servicios, y `src/pages/[lang]/dev.astro`, el perfil de desarrollador; cada una sirve a los dos idiomas) tiene un arreglo `sections` que alimenta la navegación, y en el perfil también numera los encabezados. Agregar una sección significa agregarla ahí; así nunca hay anclas muertas ni saltos de numeración.
 
 **Nada confidencial de Zweicom.** Es una empresa privada. La trayectoria se cuenta por tipo de problema resuelto y tecnología usada, sin nombres de sistemas internos, clientes ni capturas.
 
@@ -57,15 +57,17 @@ El proyecto se lleva con **Agile**: cada tanda de trabajo se decide en una reuni
 
 ## Sistema visual
 
-Tipografía **Iosevka** (OFL), pesos 400 y 700, monoespaciada en todo el sitio. Va recortada a los caracteres que usa el sitio (ADR 0003): si el contenido suma un carácter nuevo, se agrega en `scripts/subset-fonts.sh` y se vuelve a ejecutar. Los tokens de color están en `src/styles/global.css`.
+Identidad de la **tarjeta de presentación** ("Jorge Tech lo resuelve"): dos colores, azul marino (`#16202e`) y blanco, títulos gruesos en mayúsculas y el logo del personaje. Reemplaza al tema Andrómeda de la Reunión 003; **falta registrar el cambio en una reunión**.
 
-**Imagen para compartir en redes** (`og:image`): `public/og/es.png` y `public/og/en.png`, de 1200×630, con la marca, el antetítulo y el título del hero. Si cambian esos textos, se regeneran con `node scripts/og-images.mjs` (requiere Google Chrome).
+Tipografía **Poppins** (OFL), pesos 400, 700 y 900. Va recortada a los caracteres que usa el sitio (ADR 0006): si el contenido suma un carácter nuevo, se agrega en `scripts/subset-fonts.sh` y se vuelve a ejecutar. Los tokens de color están en `src/styles/global.css`.
 
-Las apps de Jorge llevan nombres de estrellas de Andrómeda; de ahí el tema.
+**Logo:** `src/assets/images/logo.png`, extraído del PDF de la tarjeta, con fondo transparente. Va en el encabezado, el favicon (`public/favicon.png`) y la imagen para redes.
+
+**Imagen para compartir en redes** (`og:image`): `public/og/es.png` y `public/og/en.png`, de 1200×630, con la marca, el antetítulo, el título del hero y el logo. Si cambian esos textos, se regeneran con `node scripts/og-images.mjs` (requiere Google Chrome).
 
 **Íconos:** los de tecnologías y redes están en `src/icons/tech.ts`, copiados de Simple Icons (CC0) para no sumar una dependencia, y se dibujan con `TechIcon.astro` en el color del texto. Un ícono nuevo se agrega ahí. Las skills eligen el suyo con el campo `icono`.
 
-**Foto:** `src/assets/images/jorge.png`, recortada a 900×900 con fondo transparente; Astro la sirve en webp.
+**Foto:** `src/assets/images/jorge.png`, recortada a 900×900 con fondo transparente; Astro la sirve en webp. En el hero del perfil va sobre un disco blanco con doble aro, como la insignia; en Sobre mí de la portada, en un círculo con aro blanco sobre fondo morado (`#5a519e`, elegido en el canvas).
 
 ---
 
@@ -73,7 +75,7 @@ Las apps de Jorge llevan nombres de estrellas de Andrómeda; de ahí el tema.
 
 `astro.config.mjs` declara `es` (por defecto) y `en`, ambos con prefijo de ruta. La raíz redirige a `/es/`: en Vercel vía `vercel.json`, y con `src/pages/index.astro` como respaldo local.
 
-**Los dos idiomas usan la misma página**, `src/pages/[lang]/index.astro`, que genera `/es/` y `/en/`. Los textos de interfaz están en `src/i18n/es.json` y `src/i18n/en.json`, que deben tener las mismas claves (`pnpm check` falla si falta una). El contenido se duplica en carpetas `es/` y `en/` de cada colección. **Todo cambio de texto se hace en los dos idiomas.**
+**Los dos idiomas usan las mismas páginas**: `src/pages/[lang]/index.astro` genera `/es/` y `/en/`, y `src/pages/[lang]/dev.astro` genera `/es/dev/` y `/en/dev/`. Los textos de interfaz están en `src/i18n/es.json` y `src/i18n/en.json`, que deben tener las mismas claves (`pnpm check` falla si falta una). El contenido se duplica en carpetas `es/` y `en/` de cada colección. **Todo cambio de texto se hace en los dos idiomas.**
 
 ---
 
@@ -105,15 +107,7 @@ Las apps de Jorge llevan nombres de estrellas de Andrómeda; de ahí el tema.
 
 ## Despliegue
 
-- **Repositorio:** https://github.com/Juargo/Portafolio
-- **Vercel:** proyecto `portafolio` en el equipo `juargos-projects`, conectado al repositorio. Producción: https://portafolio-umber-gamma-88.vercel.app (subdominio provisional hasta P-12).
-- **Rama de producción:** `main`. Cada merge a `main` despliega a producción; cada PR y cada rama generan un deploy de preview.
-- **Preset de framework:** `"framework": "astro"` en `vercel.json`. Vercel no detectó Astro al crear el proyecto y lo dejó en "Other", que publica `public/` en vez de `dist/`; no hay que quitarlo.
-- **Barra de avance (P-13, ADR 0002):**
-  - `GH_PROGRESS_TOKEN`: variable de entorno en Vercel (Production y Preview) con un fine-grained token de solo lectura (Issues y Metadata). Es opcional: sin ella, la API se consulta sin autenticar.
-  - `VERCEL_DEPLOY_HOOK`: secreto del repositorio en GitHub con la URL del deploy hook de Vercel (rama `main`). Lo usa `.github/workflows/daily-rebuild.yml`, que recompila el sitio cada día a las 09:00 UTC y se puede disparar a mano.
-  - Para que un proyecto muestre barras, su `.md` necesita `repo` (repositorio público). La tarjeta muestra una barra por cada milestone del repositorio que tenga issues, ordenadas por fecha límite (ADR 0005). Si algo falla, el build lo informa con `[avance]` y el proyecto se publica sin barras.
-- **Versión de pnpm:** el proyecto tiene la variable `ENABLE_EXPERIMENTAL_COREPACK=1` en Production, Preview y Development. Con ella, Vercel usa la versión de `packageManager` en `package.json`; sin ella, elige pnpm 9 o 10 según el lockfile (ver ADR 0001).
+Cada merge a `main` despliega a producción en Vercel. El detalle (URL, preset de framework, secretos de la barra de avance, pnpm) está en la skill `.claude/skills/deploy/SKILL.md`.
 
 ---
 

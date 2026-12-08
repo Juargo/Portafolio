@@ -1,0 +1,195 @@
+---
+import { useTranslations } from '../i18n';
+import type { Locale } from '../site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Íconos de trazo, uno por paso y en el mismo orden que `comoTrabajo.pasos`:
+// celular, portapapeles con lista y llave. El giro imita una insignia pegada a mano.
+const iconos = [
+  { d: 'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10 18h4M9.5 8h5M9.5 11h3', giro: -6 },
+  { d: 'M9 4h6v3H9zM7 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1M8.5 12l1.5 1.5 2.5-3M14.5 12H16M8.5 17h7', giro: 5 },
+  { d: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', giro: -4 },
+];
+
+const pasos = t.comoTrabajo.pasos.map((paso, i) => ({
+  ...paso,
+  numero: t.comoTrabajo.paso.replace('{n}', String(i + 1)),
+  icono: iconos[i],
+  ultimo: i === t.comoTrabajo.pasos.length - 1,
+}));
+---
+
+<ol class="pasos">
+  {pasos.map((paso) => (
+    <li>
+      {paso.ultimo ? (
+        <span class="listo">{t.comoTrabajo.listo}</span>
+      ) : (
+        <span class="flecha" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      )}
+      <div class="cabeza">
+        <span class="insignia" style={`transform: rotate(${paso.icono.giro}deg)`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d={paso.icono.d} />
+          </svg>
+        </span>
+        <span class="numero">{paso.numero}</span>
+      </div>
+      <h3>{paso.titulo}</h3>
+      <p>{paso.texto}</p>
+    </li>
+  ))}
+</ol>
+
+<p class="nota">
+  <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" />
+  </svg>
+  <span><strong>{t.comoTrabajo.notaFuerte}</strong> {t.comoTrabajo.nota}</span>
+</p>
+
+<style>
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pasos li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 1.375rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+
+  /* Flecha blanca entre una ficha y la siguiente. */
+  .flecha {
+    position: absolute;
+    right: -2.3rem;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    margin-top: -1.1875rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .listo {
+    position: absolute;
+    top: -0.875rem;
+    right: 1.125rem;
+    padding: 0.25rem 0.875rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ground);
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: rotate(6deg);
+  }
+
+  .cabeza {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .insignia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .numero {
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .pasos p {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .nota {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    max-width: none;
+    padding: 1.125rem 1.375rem;
+    background: var(--ink);
+    color: var(--ground);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .nota svg {
+    flex: none;
+  }
+
+  .nota strong {
+    font-weight: 900;
+  }
+
+  /* Pantallas angostas: los pasos se apilan y la flecha apunta hacia abajo. */
+  @media (max-width: 48rem) {
+    .pasos {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flecha {
+      top: auto;
+      right: auto;
+      bottom: -2.375rem;
+      left: 50%;
+      margin-top: 0;
+      margin-left: -1.1875rem;
+      transform: rotate(90deg);
+    }
+
+    .nota {
+      align-items: flex-start;
+      padding-inline: 1.25rem;
+    }
+  }
+</style>

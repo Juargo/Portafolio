@@ -1,100 +1,203 @@
 {
   "meta": {
-    "title": "Jorge te lo resuelve — Tech solutions for your home and business",
-    "description": "Home and office networks, security cameras, smart home, custom software, AI solutions and patient tech help for older adults. On-site service in Santiago, Chile.",
+    "title": "Jorge Retamal — Technology for your home and business",
+    "description": "Cameras, wifi, computers and websites in Santiago, Chile. I come to your home or business, get everything working and explain it all.",
     "locale": "en_US",
-    "ogImageAlt": "Jorge te lo resuelve card: technology that works, explained calmly. Networks, cameras, smart home, software, AI and help for older adults."
+    "ogImageAlt": "jorge.dev card: technology for your home and business, in Santiago, Chile."
+  },
+  "metaPerfil": {
+    "title": "Jorge Retamal — Full stack developer",
+    "description": "Full stack developer based in Santiago, Chile. 14 years of experience across support, QA, DevOps and development. Available for freelance projects.",
+    "ogImageAlt": "jorge.dev card: Jorge Retamal, full stack developer in Santiago, Chile. I build web products end to end."
   },
   "nav": {
-    "servicios": "Services",
-    "como": "How I work",
-    "contacto": "Contact",
-    "cta": "Message me",
+    "brand": "jorge.dev",
+    "servicios": "services",
+    "como-trabajo": "how I work",
+    "precios": "prices",
+    "sobre-mi": "about me",
+    "ahora": "now",
+    "trayectoria": "career",
+    "skills": "skills",
+    "contacto": "contact",
     "skip": "Skip to content",
     "langLabel": "Language",
-    "sectionsLabel": "Sections"
+    "sectionsLabel": "Sections",
+    "perfil": "developer profile",
+    "inicio": "services",
+    "menu": "Open menu"
   },
   "hero": {
-    "eyebrow": "For your home and your business",
-    "title": "Technology that works, explained calmly.",
-    "lede": "I set up networks, cameras and smart homes, build custom software and help older adults feel safe with their technology.",
-    "cta": "Request a diagnosis",
-    "ctaSecondary": "See services",
-    "saludo": "Hi, I'm Jorge",
-    "saludoTexto": "Software developer. I help you in person, with patience.",
-    "fotoAlt": "Photo of Jorge, smiling",
-    "experiencia": "14+",
-    "experienciaTexto": "years in IT",
-    "domicilio": "On-site",
-    "domicilioTexto": "I come to your home or office",
-    "diagnostico": "Diagnosis CLP $10,000, free if you approve the quote. No fine print."
+    "eyebrow": "Santiago, Chile",
+    "title": "Technology for your home and business.",
+    "lede": "Cameras, wifi, computers and websites. I come to your home or business, get everything working and explain it all.",
+    "cta": "Message me on WhatsApp",
+    "ctaSecondary": "See the services",
+    "logoAlt": "Logo: Jorge Tech solves it"
   },
-  "servicios": {
-    "title": "Services",
-    "lede": "Pick what you need. If you are not sure where to start, tell me the problem and we will work it out together.",
-    "items": [
+  "heroPerfil": {
+    "eyebrow": "// full stack developer · Santiago, Chile",
+    "title": "I build web products end to end.",
+    "lede": "14 years growing inside one company: support, QA, DevOps and development. Today I build my own projects and take on freelance work.",
+    "cta": "Send me an email",
+    "ctaSecondary": "See what I'm building now",
+    "photoAlt": "Photo of Jorge Retamal smiling, wearing glasses and a beard",
+    "stackTitle": "Technologies I work with"
+  },
+  "sobreMi": {
+    "eyebrow": "about me",
+    "title": "I see the whole project, not just the code.",
+    "texto": "I started in support in 2012 and kept adding layers without changing companies: QA, DevOps and development. So when I build an application, I also think about how it is tested, how it ships and how it is maintained once people use it.",
+    "cta": "See my career",
+    "cifras": [
       {
-        "icono": "red",
-        "titulo": "Networks and internet",
-        "texto": "Network installation and setup. Wi‑Fi that reaches every room of your home or office: routers, extenders, mesh systems, cabling and security."
+        "valor": "14",
+        "label": "years of experience"
       },
       {
-        "icono": "software",
-        "titulo": "Software solutions",
-        "texto": "Custom applications for your business: websites, mobile apps, internal systems and automation of repetitive tasks."
+        "valor": "{proyectos}",
+        "label": "own projects"
       },
       {
-        "icono": "ia",
-        "titulo": "AI solutions",
-        "texto": "Assistants and automations powered by artificial intelligence to answer customers, organize documents and save hours of work."
+        "valor": "4",
+        "label": "layers: support, QA, DevOps and development"
       },
       {
-        "icono": "adultoMayor",
-        "titulo": "Tech help for older adults",
-        "texto": "Patient guidance to use the phone, WhatsApp, video calls and online services, and to spot scams."
-      },
-      {
-        "icono": "camara",
-        "titulo": "Camera installation",
-        "texto": "Security cameras you can watch from your phone, with recording and alerts. I help you choose the right equipment for your space."
-      },
-      {
-        "icono": "domotica",
-        "titulo": "Smart home",
-        "texto": "Smart home setup: lights, plugs, voice assistants and automatic routines you control from your phone."
+        "valor": "4",
+        "label": "services for homes and businesses"
       }
     ]
   },
-  "como": {
-    "title": "How I work",
+  "ahora": {
+    "eyebrow": "now",
+    "title": "What I'm building",
+    "lede": "My own projects, at different stages."
+  },
+  "servicio": {
+    "eyebrow": "services",
+    "title": "How can I help you?",
+    "servicios": [
+      {
+        "titulo": "Safer homes and businesses",
+        "texto": "I install cameras, smart locks and doorbells, motion sensors and plugs you control from your phone. For homes and businesses."
+      },
+      {
+        "titulo": "Computers and phones like new",
+        "texto": "Is your computer or phone slow or out of space? I clean it up, tidy it and, if needed, add more memory or a faster drive."
+      },
+      {
+        "titulo": "Help with technology",
+        "texto": "I help you with your online paperwork and get your phone, TV, printer or any other device working."
+      },
+      {
+        "titulo": "Custom websites and apps",
+        "texto": "I build your business website and apps made for what you need: tracking your sales, your stock or your bookings."
+      }
+    ]
+  },
+  "comoTrabajo": {
+    "eyebrow": "how I work",
+    "title": "I plan it and I do it",
+    "paso": "Step {n}",
+    "listo": "Done!",
     "pasos": [
       {
-        "titulo": "Tell me what you need",
-        "texto": "By WhatsApp or a call. No jargon: describe the problem in your own words."
+        "titulo": "You tell me what you need",
+        "texto": "You message me on WhatsApp and we set up a visit. I look at your home or business and see what's needed."
       },
       {
-        "titulo": "Diagnosis and quote",
-        "texto": "I review your case and propose a solution with a fixed price before starting."
+        "titulo": "I plan it and send a quote",
+        "texto": "I give you an action plan and a budget: the products quoted and, separately, the price of my service."
       },
       {
-        "titulo": "I leave it working",
-        "texto": "I install it, test it with you and show you how to use it. I stay available for questions."
+        "titulo": "I install it and explain it",
+        "texto": "I do the work myself, with no third parties. I leave it working and show you how to use it."
       }
-    ]
+    ],
+    "notaFuerte": "Products are not included in the service.",
+    "nota": "Cameras, routers, drives and other equipment go in the budget as a separate item, and the price of my work is added to that."
+  },
+  "precios": {
+    "eyebrow": "prices",
+    "title": "Prices for my services",
+    "lede": "These prices are for my work only. Products (cameras, routers, drives and other equipment) are quoted separately.",
+    "items": [
+      {
+        "servicio": "Camera and smart home installation",
+        "precio": "From CLP 25,000"
+      },
+      {
+        "servicio": "Computer and phone maintenance",
+        "precio": "From CLP 20,000"
+      },
+      {
+        "servicio": "Help with technology",
+        "precio": "From CLP 15,000"
+      },
+      {
+        "servicio": "Websites and apps",
+        "precio": "From CLP 150,000"
+      }
+    ],
+    "diagnostico": {
+      "label": "Diagnosis",
+      "precio": "CLP 10,000",
+      "texto": "Free if you approve the action plan and budget."
+    }
+  },
+  "quienSoy": {
+    "eyebrow": "about me",
+    "title": "Who will help you",
+    "texto": "I'm Jorge Retamal. I've spent more than 10 years solving problems with technology: I started in support in 2012 and kept adding QA, DevOps and development. That experience is what I put to work for your home or business.",
+    "cta": "See my developer profile",
+    "fotoAlt": "Photo of Jorge Retamal smiling, wearing glasses and a beard"
+  },
+  "trayectoria": {
+    "eyebrow": "career",
+    "title": "14 years, one company, four layers",
+    "lede": "Zweicom · 2012 – 2026. Support, QA, DevOps and development: each stage added a layer I use today when I build."
+  },
+  "skills": {
+    "eyebrow": "skills",
+    "title": "Technologies I master",
+    "meta": "Where I'm heading"
   },
   "contacto": {
-    "title": "Shall we talk?",
-    "texto": "Message me and I will reply the same day. The diagnosis costs CLP $10,000 and is free if you approve the quote.",
-    "whatsapp": "WhatsApp"
+    "eyebrow": "contact",
+    "title": "What do you need solved?",
+    "texto": "Tell me what you need and I'll reply with the next steps. I serve homes and businesses in Santiago.",
+    "cta": "Message me on WhatsApp",
+    "redes": "Find me on",
+    "correo": "Email"
+  },
+  "contactoPerfil": {
+    "eyebrow": "contact",
+    "title": "Have a project in mind?",
+    "texto": "Tell me what you need and I'll reply with the next steps. I work with small businesses that want their first web application.",
+    "cta": "Send me an email",
+    "redes": "Find me on"
+  },
+  "estado": {
+    "idea": "Idea",
+    "diseno": "In design",
+    "desarrollo": "In development",
+    "publicado": "Live"
   },
   "footer": {
-    "email": "Email"
-  },
-  "whatsapp": {
-    "mensaje": "Hi Jorge, I saw your website and I need help with "
+    "rights": "Made in Santiago, Chile"
   },
   "mailto": {
-    "subject": "Service inquiry",
+    "subject": "Freelance project",
     "body": "Hi Jorge,"
+  },
+  "proyecto": {
+    "stackLabel": "Technologies",
+    "ver": "View project",
+    "repo": "Code",
+    "avance": "Progress by milestone",
+    "avanceLabel": "{titulo} progress, milestone {milestone}",
+    "avanceDetalle": "{cerrados} of {total} issues closed",
+    "milestoneCerrado": "closed",
+    "milestoneVence": "due {fecha}"
   }
 }

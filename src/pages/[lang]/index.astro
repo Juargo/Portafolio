@@ -1,14 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import Servicios from '../../components/Servicios.astro';
-import Como from '../../components/Como.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Servicio from '../../components/Servicio.astro';
+import ComoTrabajo from '../../components/ComoTrabajo.astro';
+import Precios from '../../components/Precios.astro';
+import QuienSoy from '../../components/QuienSoy.astro';
 import Contacto from '../../components/Contacto.astro';
 import { useTranslations } from '../../i18n';
 import { locales } from '../../site';
 import type { Locale } from '../../site';
 
-/** Una página por idioma, con el mismo código: lo que cambia es el contenido. */
+/** Portada de servicios para casas y negocios. Una página por idioma, con el mismo código.
+ *  Skills, proyectos y trayectoria viven en el perfil de desarrollador (`dev.astro`). */
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
@@ -19,50 +23,39 @@ const t = useTranslations(lang);
 
 /** Secciones presentes en esta página, en orden. Alimentan la navegación,
  *  así nunca hay anclas muertas. */
-const sections = ['servicios', 'como', 'contacto'] as const;
+const sections = ['servicios', 'como-trabajo', 'precios', 'sobre-mi', 'contacto'] as const;
 ---
 
-<Base lang={lang} altLang={altLang} sections={[...sections]}>
+<Base
+  lang={lang}
+  altLang={altLang}
+  sections={[...sections]}
+  pageLink={{ href: `/${lang}/dev/`, label: t.nav.perfil }}
+>
   <Hero lang={lang} />
 
-  <section id="servicios" class="servicios section" aria-labelledby="servicios-titulo">
-    <div class="wrap stack">
-      <h2 id="servicios-titulo">{t.servicios.title}</h2>
-      <p class="lede">{t.servicios.lede}</p>
-      <Servicios lang={lang} />
-    </div>
+  <section id="servicios" class="wrap stack section">
+    <SectionHeading title={t.servicio.title} />
+    <Servicio lang={lang} />
   </section>
 
-  <section id="como" class="section" aria-labelledby="como-titulo">
-    <div class="wrap stack">
-      <h2 id="como-titulo">{t.como.title}</h2>
-      <Como lang={lang} />
-    </div>
+  <section id="como-trabajo" class="wrap stack section">
+    <SectionHeading eyebrow={t.comoTrabajo.eyebrow} title={t.comoTrabajo.title} />
+    <ComoTrabajo lang={lang} />
   </section>
 
-  <section id="contacto" class="contacto wrap" aria-labelledby="contacto-titulo">
+  <section id="precios" class="wrap stack section">
+    <SectionHeading eyebrow={t.precios.eyebrow} title={t.precios.title} lede={t.precios.lede} />
+    <Precios lang={lang} />
+  </section>
+
+  <section id="sobre-mi" class="wrap stack section">
+    <SectionHeading eyebrow={t.quienSoy.eyebrow} title={t.quienSoy.title} />
+    <QuienSoy lang={lang} />
+  </section>
+
+  <section id="contacto" class="wrap stack section">
+    <SectionHeading eyebrow={t.contacto.eyebrow} title={t.contacto.title} />
     <Contacto lang={lang} />
   </section>
 </Base>
-
-<style>
-  .servicios {
-    background: var(--white);
-  }
-
-  .stack {
-    gap: 1.5rem;
-  }
-
-  h2 {
-    font-size: var(--fs-h2);
-  }
-
-  .lede {
-    margin-bottom: 1.5rem;
-  }
-
-  .contacto {
-    padding-bottom: clamp(4rem, 3rem + 4vw, 6rem);
-  }
-</style>

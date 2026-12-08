@@ -21,10 +21,10 @@ export function mailtoHref(lang: Locale): string {
   return `mailto:${site.email}?subject=${subject}&body=${body}`;
 }
 
-/** Enlace a WhatsApp con un mensaje inicial prellenado en el idioma de la página. */
+/** Enlace a un chat de WhatsApp con el saludo prellenado. */
 export function whatsappHref(lang: Locale): string {
   const t = useTranslations(lang);
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.whatsapp.mensaje)}`;
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${t.mailto.body} `)}`;
 }
 
 /** Filtra una colección por el idioma, según la subcarpeta del archivo. */

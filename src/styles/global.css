@@ -1,72 +1,58 @@
 /* ── Tipografía ──────────────────────────────────────────── */
-/* Figtree para títulos y Atkinson Hyperlegible para el texto, subconjunto
-   latino de @fontsource (ADR 0006). Atkinson está pensada para lectura fácil:
-   buena parte de quienes visitan el sitio son personas mayores. */
+/* Poppins recortada a los caracteres del sitio (scripts/subset-fonts.sh). */
 @font-face {
-  font-family: 'Figtree';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../assets/fonts/figtree-latin-700-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Figtree';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('../assets/fonts/figtree-latin-800-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Atkinson Hyperlegible';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+  src: url('../assets/fonts/poppins-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Atkinson Hyperlegible';
+  font-family: 'Poppins';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+  src: url('../assets/fonts/poppins-700.woff2') format('woff2');
 }
 
-/* ── Tema "cercano y claro" ───────────────────────────────── */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('../assets/fonts/poppins-900.woff2') format('woff2');
+}
+
+/* ── Identidad de la tarjeta: azul marino y blanco ────────── */
 :root {
+  color-scheme: dark;
+
   /* Superficies */
-  --cream: #fbf8f3;
-  --white: #ffffff;
-  --mint: #e8f1ee;
-  --line: #e2ddd4;
+  --ground: #16202e;
+  --surface: #1e2a3b;
+  --line: #3a4a63;
+  --line-soft: #26334a;
 
   /* Texto */
-  --ink: #1f2421;
-  --ink-soft: #3e4541;
-  --muted: #5a615d;
-  --on-accent: #d7eae5;
-
-  /* Acento */
-  --teal: #0f5e57;
-  --teal-dark: #0a403b;
+  --ink: #ffffff;
+  --ink-soft: #b9c4d6;
+  /* Texto secundario sobre fichas blancas */
+  --ground-soft: #33415a;
 
   /* Tipografía */
-  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --font-head: 'Figtree', system-ui, sans-serif;
-  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 3.75rem);
-  --fs-h2: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  --fs-h3: 1.5rem;
-  --fs-body: 1.125rem;
-  --fs-lede: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
-  --fs-small: 1rem;
+  --font: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-display: clamp(2rem, 1.1rem + 3.8vw, 3.75rem);
+  --fs-h2: clamp(1.5rem, 1.15rem + 1.6vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
 
   /* Ritmo */
-  --measure: 62ch;
+  --measure: 65ch;
   --gutter: 1.5rem;
-  --max: 75rem;
-  --radius: 24px;
+  --max: 65rem;
+  --radius: 16px;
 }
 
 *,
@@ -77,6 +63,12 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: var(--line) var(--ground);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ground);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,9 +85,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--ground);
   color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: var(--fs-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -105,10 +97,19 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-head);
-  font-weight: 800;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Como en la tarjeta: títulos gruesos y en mayúsculas. */
+h1,
+h2 {
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 p {
@@ -117,20 +118,21 @@ p {
 }
 
 a {
-  color: var(--teal);
+  color: var(--ink);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--teal-dark);
+  color: var(--ink);
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 img,
@@ -153,12 +155,14 @@ svg {
 }
 
 .section {
-  padding-block: clamp(4rem, 3rem + 4vw, 6rem);
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--line-soft);
+  gap: 1.75rem;
 }
 
 .eyebrow {
-  color: var(--teal);
-  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -166,7 +170,7 @@ svg {
 
 .lede {
   color: var(--ink-soft);
-  font-size: var(--fs-lede);
+  font-size: 1.125rem;
 }
 
 .muted {
@@ -177,8 +181,8 @@ svg {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--teal);
-  color: var(--white);
+  background: var(--ink);
+  color: var(--ground);
   font-weight: 700;
   padding: 0.75rem 1.25rem;
   z-index: 10;
@@ -186,44 +190,86 @@ svg {
 
 .skip-link:focus {
   left: 0;
-  color: var(--white);
+  color: var(--ground);
 }
 
-/* Botones en forma de píldora: alto mínimo 44px para toque cómodo */
-.btn,
+/* Botón principal: alto mínimo 44px para toque cómodo */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 1.5rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 700;
+  font-family: inherit;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+
+/* Al pasar el cursor se invierte: de ficha blanca a contorno. */
+.btn:hover,
+.btn:focus-visible {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Botón secundario: solo borde, para acciones que no compiten con el correo */
 .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0.75rem 1.75rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 1.1875rem;
-  text-decoration: none;
-  text-align: center;
-}
-
-.btn {
-  background: var(--teal);
-  border: 2px solid var(--teal);
-  color: var(--white);
-}
-
-.btn:hover,
-.btn:focus-visible {
-  background: var(--teal-dark);
-  border-color: var(--teal-dark);
-  color: var(--white);
-}
-
-.btn-outline {
-  border: 2px solid var(--ink);
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.5rem;
   color: var(--ink);
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
 }
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
   background: var(--ink);
-  color: var(--white);
+  color: var(--ground);
+}
+
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.625rem 0.25rem;
+  font-weight: 700;
+}
+
+/* Fichas de tecnología */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tag {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.125rem 0.875rem;
+  font-size: var(--fs-small);
+  color: var(--ink);
 }

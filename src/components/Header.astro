@@ -1,108 +1,135 @@
 ---
-import { useTranslations, whatsappHref } from '../i18n';
-import { site } from '../site';
-import type { Locale } from '../site';
-
-type SectionId = 'servicios' | 'como' | 'contacto';
+import { Image } from 'astro:assets';
+import { useTranslations } from '../i18n';
+import logo from '../assets/images/logo.png';
+import type { Locale, SectionId } from '../site';
 
 interface Props {
   lang: Locale;
   altLang?: Locale;
   /** Solo las secciones presentes en la página: evita anclas muertas. */
   sections?: SectionId[];
+  /** Ruta de la página dentro del idioma, para que el selector lleve a la misma página. */
+  path?: string;
+  /** Enlace a la otra página del sitio, después de las secciones. */
+  pageLink?: { href: string; label: string };
 }
 
-const { lang, altLang, sections = [] } = Astro.props;
+const { lang, altLang, sections = [], path = '', pageLink } = Astro.props;
 const t = useTranslations(lang);
 
-// "Contacto" no va en el menú: el botón "Escríbeme" cumple ese papel.
-const links = sections
-  .filter((id) => id !== 'contacto')
-  .map((id) => ({ href: `#${id}`, label: t.nav[id] }));
+const links = [
+  ...sections.map((id) => ({ href: `#${id}`, label: t.nav[id] })),
+  ...(pageLink ? [pageLink] : []),
+];
 ---
 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href={`/${lang}/`}>
-      <span class="logo" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"></path></svg>
-      </span>
-      {site.brand}
+      <Image src={logo} alt="" width={52} densities={[1, 2]} loading="eager" />
+      {t.nav.brand}
     </a>
-    <nav aria-label={t.nav.sectionsLabel}>
-      <ul>
-        {links.map((link) => (
-          <li><a href={link.href}>{link.label}</a></li>
-        ))}
-        {altLang && (
-          <li>
-            <a class="lang" href={`/${altLang}/`} lang={altLang} hreflang={altLang}>
-              {altLang.toUpperCase()}
-            </a>
-          </li>
-        )}
-        <li><a class="cta" href={whatsappHref(lang)}>{t.nav.cta}</a></li>
-      </ul>
-    </nav>
+    <div class="controls">
+      <nav aria-label={t.nav.sectionsLabel}>
+        <ul id="nav-links">
+          {links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      {altLang && (
+        <a class="lang" href={`/${altLang}/${path}`} lang={altLang} hreflang={altLang}>
+          {altLang.toUpperCase()}
+        </a>
+      )}
+      <button class="menu" type="button" aria-controls="nav-links" aria-expanded="false" aria-label={t.nav.menu}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
 
+<script>
+  // Abre y cierra el menú del celular; elegir un enlace lo cierra.
+  const button = document.querySelector<HTMLButtonElement>('.site-header .menu');
+  const list = document.getElementById('nav-links');
+
+  if (button && list) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      list.classList.toggle('open', open);
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    list.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+  }
+</script>
+
 <style>
+  .site-header {
+    position: relative;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
   .bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 1.5rem;
+    padding-block: 0.875rem;
   }
 
   .brand {
+    color: var(--ink);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    min-height: 44px;
-    color: var(--ink);
-    font-family: var(--font-head);
-    font-weight: 800;
-    font-size: 1.25rem;
-    text-decoration: none;
   }
 
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--teal);
-    color: var(--white);
+  .brand :global(img) {
+    display: block;
+    width: 3rem;
+    height: auto;
   }
 
-  nav ul {
+  .controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.5rem;
+    gap: 0.5rem 1.375rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.375rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (max-width: 30rem) {
-    nav ul {
-      column-gap: 0.875rem;
-    }
-  }
-
-  nav a {
+  nav a,
+  .lang {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
+    font-size: 0.8125rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     text-decoration: none;
   }
 
@@ -111,24 +138,62 @@ const links = sections
     text-decoration: underline;
   }
 
+  .lang,
+  .menu {
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+  }
+
   .lang {
-    border: 2px solid var(--line);
-    border-radius: 8px;
     padding-inline: 0.625rem;
-    color: var(--ink-soft);
   }
 
-  .cta {
-    padding: 0.5rem 1.25rem;
-    border-radius: 999px;
-    background: var(--teal);
-    color: var(--white);
+  .menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
   }
 
-  .cta:hover,
-  .cta:focus-visible {
-    background: var(--teal-dark);
-    color: var(--white);
-    text-decoration: none;
+  /* Pantallas angostas: con JavaScript, los enlaces se esconden tras el botón y se
+     abren como un panel bajo el encabezado. Sin JavaScript se ven todos, en filas. */
+  @media (max-width: 60rem) {
+    :global(.js) .menu {
+      display: inline-flex;
+    }
+
+    :global(.js) nav {
+      order: 3;
+    }
+
+    :global(.js) ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem var(--gutter) 1rem;
+      background: var(--ground);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    :global(.js) ul.open {
+      display: flex;
+    }
+
+    :global(.js) nav a {
+      justify-content: flex-start;
+      width: 100%;
+      font-size: var(--fs-small);
+    }
   }
 </style>

@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HeroPerfil from '../../components/HeroPerfil.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Timeline from '../../components/Timeline.astro';
+import Skills from '../../components/Skills.astro';
+import SobreMi from '../../components/SobreMi.astro';
+import Contacto from '../../components/Contacto.astro';
+import { useTranslations, byLang } from '../../i18n';
+import { getMilestones } from '../../lib/progress';
+import { GH_PROGRESS_TOKEN } from 'astro:env/server';
+import { locales } from '../../site';
+import type { Locale } from '../../site';
+
+/** Perfil de desarrollador: skills, proyectos y trayectoria. Una página por idioma. */
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const altLang = locales.find((code) => code !== lang);
+const t = useTranslations(lang);
+
+/** Secciones presentes en esta página, en orden. Numeran el encabezado y
+ *  alimentan la navegación, así nunca hay anclas muertas ni saltos de número. */
+const sections = ['sobre-mi', 'skills', 'ahora', 'trayectoria', 'contacto'] as const;
+const n = (id: (typeof sections)[number]) => sections.indexOf(id) + 1;
+
+const proyectos = await Promise.all(
+  byLang(await getCollection('proyectos'), lang)
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map(async (proyecto) => ({
+      ...proyecto.data,
+      milestones: await getMilestones(proyecto.data.repo, { token: GH_PROGRESS_TOKEN }),
+    })),
+);
+
+const skills = byLang(await getCollection('skills'), lang).map((entry) => entry.data);
+
+const etapas = byLang(await getCollection('trayectoria'), lang)
+  .sort((a, b) => b.data.desde - a.data.desde)
+  .map((entry) => entry.data);
+---
+
+<Base
+  lang={lang}
+  altLang={altLang}
+  sections={[...sections]}
+  path="dev/"
+  title={t.metaPerfil.title}
+  description={t.metaPerfil.description}
+  pageLink={{ href: `/${lang}/`, label: t.nav.inicio }}
+>
+  <HeroPerfil lang={lang} />
+
+  <section id="sobre-mi" class="wrap stack section">
+    <SectionHeading n={n('sobre-mi')} eyebrow={t.sobreMi.eyebrow} title={t.sobreMi.title} />
+    <SobreMi lang={lang} proyectos={proyectos.length} />
+  </section>
+
+  <section id="skills" class="wrap stack section">
+    <SectionHeading n={n('skills')} eyebrow={t.skills.eyebrow} title={t.skills.title} />
+    <Skills lang={lang} skills={skills} />
+  </section>
+
+  <section id="ahora" class="wrap stack section">
+    <SectionHeading
+      n={n('ahora')}
+      eyebrow={t.ahora.eyebrow}
+      title={t.ahora.title}
+      lede={t.ahora.lede}
+    />
+    <div class="cards">
+      {proyectos.map((proyecto, i) => (
+        <ProjectCard lang={lang} numero={i + 1} {...proyecto} />
+      ))}
+    </div>
+  </section>
+
+  <section id="trayectoria" class="wrap stack section">
+    <SectionHeading
+      n={n('trayectoria')}
+      eyebrow={t.trayectoria.eyebrow}
+      title={t.trayectoria.title}
+      lede={t.trayectoria.lede}
+    />
+    <Timeline etapas={etapas} />
+  </section>
+
+  <section id="contacto" class="wrap stack section">
+    <SectionHeading n={n('contacto')} eyebrow={t.contactoPerfil.eyebrow} title={t.contactoPerfil.title} />
+    <Contacto lang={lang} variant="perfil" />
+  </section>
+</Base>
+
+<style>
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+</style>

@@ -1,100 +1,203 @@
 {
   "meta": {
-    "title": "Jorge te lo resuelve — Soluciones tecnológicas para tu casa y tu negocio",
-    "description": "Redes e internet, cámaras de seguridad, domótica, software a la medida, soluciones de IA y acompañamiento tecnológico para personas mayores. Atención a domicilio en Santiago.",
+    "title": "Jorge Retamal — Tecnología para tu casa y tu negocio",
+    "description": "Cámaras, wifi, computadores y páginas web en Santiago, Chile. Voy a tu casa o negocio, lo dejo funcionando y te lo explico todo.",
     "locale": "es_CL",
-    "ogImageAlt": "Tarjeta de Jorge te lo resuelve: tecnología que funciona, explicada con calma. Redes, cámaras, domótica, software, IA y adulto mayor."
+    "ogImageAlt": "Tarjeta de jorge.dev: tecnología para tu casa y tu negocio, en Santiago, Chile."
+  },
+  "metaPerfil": {
+    "title": "Jorge Retamal — Desarrollador full stack",
+    "description": "Desarrollador full stack en Santiago de Chile. 14 años de experiencia en soporte, QA, DevOps y desarrollo. Disponible para proyectos freelance.",
+    "ogImageAlt": "Tarjeta de jorge.dev: Jorge Retamal, desarrollador full stack en Santiago, Chile. Construyo productos web de punta a punta."
   },
   "nav": {
-    "servicios": "Servicios",
-    "como": "Cómo trabajo",
-    "contacto": "Contacto",
-    "cta": "Escríbeme",
+    "brand": "jorge.dev",
+    "servicios": "servicios",
+    "como-trabajo": "cómo trabajo",
+    "precios": "precios",
+    "sobre-mi": "sobre mí",
+    "ahora": "ahora",
+    "trayectoria": "trayectoria",
+    "skills": "skills",
+    "contacto": "contacto",
     "skip": "Ir al contenido",
     "langLabel": "Idioma",
-    "sectionsLabel": "Secciones"
+    "sectionsLabel": "Secciones",
+    "perfil": "perfil de desarrollador",
+    "inicio": "servicios",
+    "menu": "Abrir menú"
   },
   "hero": {
-    "eyebrow": "Para tu casa y tu negocio",
-    "title": "Tecnología que funciona, explicada con calma.",
-    "lede": "Instalo redes, cámaras y casa inteligente, desarrollo software a la medida y ayudo a personas mayores a sentirse seguras con su tecnología.",
-    "cta": "Pide un diagnóstico",
-    "ctaSecondary": "Ver servicios",
-    "saludo": "Hola, soy Jorge",
-    "saludoTexto": "Desarrollador de software. Te ayudo en persona, con paciencia.",
-    "fotoAlt": "Foto de Jorge, sonriendo",
-    "experiencia": "14+",
-    "experienciaTexto": "años en TI",
-    "domicilio": "A domicilio",
-    "domicilioTexto": "voy a tu casa u oficina",
-    "diagnostico": "Diagnóstico $10.000, gratis si apruebas el presupuesto. Sin letra chica."
+    "eyebrow": "Santiago, Chile",
+    "title": "Tecnología para tu casa y tu negocio.",
+    "lede": "Cámaras, wifi, computadores y páginas web. Voy a tu casa o negocio, lo dejo funcionando y te lo explico todo.",
+    "cta": "Escríbeme un WhatsApp",
+    "ctaSecondary": "Ver los servicios",
+    "logoAlt": "Logo: Jorge Tech lo resuelve"
   },
-  "servicios": {
-    "title": "Servicios",
-    "lede": "Elige lo que necesitas. Si no sabes por dónde empezar, cuéntame el problema y lo vemos juntos.",
-    "items": [
+  "heroPerfil": {
+    "eyebrow": "// desarrollador full stack · Santiago, Chile",
+    "title": "Construyo productos web de punta a punta.",
+    "lede": "14 años creciendo dentro de una misma empresa: soporte, QA, DevOps y desarrollo. Hoy construyo mis propios proyectos y tomo proyectos freelance.",
+    "cta": "Escríbeme un correo",
+    "ctaSecondary": "Ver lo que construyo ahora",
+    "photoAlt": "Foto de Jorge Retamal sonriendo, con lentes y barba",
+    "stackTitle": "Tecnologías con las que trabajo"
+  },
+  "sobreMi": {
+    "eyebrow": "sobre mí",
+    "title": "Veo el proyecto completo, no solo el código.",
+    "texto": "Empecé en soporte en 2012 y fui sumando capas sin cambiar de empresa: QA, DevOps y desarrollo. Por eso, cuando construyo una aplicación, pienso también en cómo se prueba, cómo se publica y cómo se mantiene cuando ya está en uso.",
+    "cta": "Ver mi trayectoria",
+    "cifras": [
       {
-        "icono": "red",
-        "titulo": "Redes e internet",
-        "texto": "Instalación y configuración de redes. Wi‑Fi que llega a toda la casa u oficina: routers, repetidores, sistemas en malla, cableado y seguridad."
+        "valor": "14",
+        "label": "años de experiencia"
       },
       {
-        "icono": "software",
-        "titulo": "Soluciones de software",
-        "texto": "Aplicaciones a la medida para tu negocio: sitios web, apps móviles, sistemas internos y automatización de tareas repetitivas."
+        "valor": "{proyectos}",
+        "label": "proyectos propios"
       },
       {
-        "icono": "ia",
-        "titulo": "Soluciones de IA",
-        "texto": "Asistentes y automatizaciones con inteligencia artificial para responder clientes, ordenar documentos y ahorrar horas de trabajo."
+        "valor": "4",
+        "label": "capas: soporte, QA, DevOps y desarrollo"
       },
       {
-        "icono": "adultoMayor",
-        "titulo": "Consultoría para adulto mayor",
-        "texto": "Acompañamiento paciente para usar el celular, WhatsApp, videollamadas y trámites en línea, y para reconocer estafas."
-      },
-      {
-        "icono": "camara",
-        "titulo": "Instalación de cámaras",
-        "texto": "Cámaras de seguridad con vista desde el celular, grabación y alertas. Te ayudo a elegir el equipo correcto para tu espacio."
-      },
-      {
-        "icono": "domotica",
-        "titulo": "Domótica",
-        "texto": "Configuración de casa inteligente: luces, enchufes, asistentes de voz y rutinas automáticas que se controlan desde el teléfono."
+        "valor": "4",
+        "label": "servicios para casas y negocios"
       }
     ]
   },
-  "como": {
-    "title": "Cómo trabajo",
+  "ahora": {
+    "eyebrow": "ahora",
+    "title": "Lo que estoy construyendo",
+    "lede": "Proyectos propios, en distintas etapas."
+  },
+  "servicio": {
+    "eyebrow": "servicios",
+    "title": "¿En qué te puedo ayudar?",
+    "servicios": [
+      {
+        "titulo": "Casas y negocios más seguros",
+        "texto": "Instalo cámaras, cerraduras y timbres inteligentes, sensores de movimiento y enchufes que controlas desde el celular. Para casas y negocios."
+      },
+      {
+        "titulo": "Computadores y celulares como nuevos",
+        "texto": "¿Tu computador o celular está lento o sin espacio? Lo limpio, lo ordeno y, si hace falta, le pongo más memoria o un disco más rápido."
+      },
+      {
+        "titulo": "Ayuda con la tecnología",
+        "texto": "Te acompaño con tus trámites por internet y dejo funcionando tu teléfono, televisor, impresora o cualquier aparato."
+      },
+      {
+        "titulo": "Páginas web y aplicaciones a medida",
+        "texto": "Hago la página web de tu negocio y aplicaciones hechas para lo que necesitas: llevar tus ventas, tu inventario o tus reservas."
+      }
+    ]
+  },
+  "comoTrabajo": {
+    "eyebrow": "cómo trabajo",
+    "title": "Yo lo planifico y yo lo hago",
+    "paso": "Paso {n}",
+    "listo": "¡Listo!",
     "pasos": [
       {
         "titulo": "Me cuentas qué necesitas",
-        "texto": "Por WhatsApp o llamada. Sin tecnicismos: explícame el problema con tus palabras."
+        "texto": "Me escribes por WhatsApp y coordinamos una visita. Reviso tu casa o negocio y veo qué hace falta."
       },
       {
-        "titulo": "Diagnóstico y presupuesto",
-        "texto": "Reviso tu caso y te propongo una solución con un precio cerrado antes de empezar."
+        "titulo": "Planifico y te cotizo",
+        "texto": "Te entrego un plan de acción y un presupuesto: los productos cotizados y, aparte, el valor de mi servicio."
       },
       {
-        "titulo": "Lo dejo funcionando",
-        "texto": "Instalo, pruebo contigo y te explico cómo usarlo. Quedo disponible para dudas."
+        "titulo": "Lo instalo y te lo explico",
+        "texto": "Yo mismo hago el trabajo, sin terceros. Lo dejo funcionando y te enseño a usarlo."
       }
-    ]
+    ],
+    "notaFuerte": "Los productos no están incluidos en el servicio.",
+    "nota": "Cámaras, routers, discos y otros equipos van en el presupuesto como un ítem aparte, y a eso se suma el valor de mi trabajo."
+  },
+  "precios": {
+    "eyebrow": "precios",
+    "title": "Precios de mis servicios",
+    "lede": "Estos precios son solo por mi trabajo. Los productos (cámaras, routers, discos y otros equipos) se cotizan aparte.",
+    "items": [
+      {
+        "servicio": "Servicio de instalación de cámaras y casa inteligente",
+        "precio": "Desde $25.000"
+      },
+      {
+        "servicio": "Servicio de mantención de computadores y celulares",
+        "precio": "Desde $20.000"
+      },
+      {
+        "servicio": "Servicio de ayuda con la tecnología",
+        "precio": "Desde $15.000"
+      },
+      {
+        "servicio": "Servicio de páginas web y aplicaciones",
+        "precio": "Desde $150.000"
+      }
+    ],
+    "diagnostico": {
+      "label": "Servicio de diagnóstico",
+      "precio": "$10.000",
+      "texto": "Gratis si apruebas el plan de acción y presupuesto."
+    }
+  },
+  "quienSoy": {
+    "eyebrow": "sobre mí",
+    "title": "Quién te va a ayudar",
+    "texto": "Soy Jorge Retamal. Llevo más de 10 años resolviendo problemas usando tecnología: empecé en soporte en 2012 y fui sumando QA, DevOps y desarrollo. Esa experiencia es la que pongo al servicio de tu casa o tu negocio.",
+    "cta": "Ver mi perfil de desarrollador",
+    "fotoAlt": "Foto de Jorge Retamal sonriendo, con lentes y barba"
+  },
+  "trayectoria": {
+    "eyebrow": "trayectoria",
+    "title": "14 años, una empresa, cuatro capas",
+    "lede": "Zweicom · 2012 – 2026. Soporte, QA, DevOps y desarrollo: cada etapa sumó una capa que hoy uso al desarrollar."
+  },
+  "skills": {
+    "eyebrow": "skills",
+    "title": "Tecnologías que domino",
+    "meta": "Hacia dónde voy"
   },
   "contacto": {
-    "title": "¿Conversamos?",
-    "texto": "Escríbeme y te respondo el mismo día. El diagnóstico cuesta $10.000 y es gratis si apruebas el presupuesto.",
-    "whatsapp": "WhatsApp"
+    "eyebrow": "contacto",
+    "title": "¿Qué necesitas resolver?",
+    "texto": "Cuéntame qué necesitas y te respondo con los próximos pasos. Atiendo casas y negocios en Santiago.",
+    "cta": "Escríbeme un WhatsApp",
+    "redes": "Encuéntrame en",
+    "correo": "Correo"
+  },
+  "contactoPerfil": {
+    "eyebrow": "contacto",
+    "title": "¿Tienes un proyecto en mente?",
+    "texto": "Cuéntame qué necesitas y te respondo con los próximos pasos. Trabajo con pymes que quieren su primera aplicación web.",
+    "cta": "Escríbeme un correo",
+    "redes": "Encuéntrame en"
+  },
+  "estado": {
+    "idea": "Idea",
+    "diseno": "En diseño",
+    "desarrollo": "En desarrollo",
+    "publicado": "Publicado"
   },
   "footer": {
-    "email": "Correo"
-  },
-  "whatsapp": {
-    "mensaje": "Hola Jorge, vi tu página y necesito ayuda con "
+    "rights": "Hecho en Santiago, Chile"
   },
   "mailto": {
-    "subject": "Consulta por servicio",
+    "subject": "Proyecto freelance",
     "body": "Hola Jorge,"
+  },
+  "proyecto": {
+    "stackLabel": "Tecnologías",
+    "ver": "Ver proyecto",
+    "repo": "Código",
+    "avance": "Avance por milestone",
+    "avanceLabel": "Avance de {titulo}, milestone {milestone}",
+    "avanceDetalle": "{cerrados} de {total} issues cerrados",
+    "milestoneCerrado": "cerrado",
+    "milestoneVence": "vence {fecha}"
   }
 }

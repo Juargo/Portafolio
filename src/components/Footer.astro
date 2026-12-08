@@ -1,5 +1,5 @@
 ---
-import { useTranslations, mailtoHref, whatsappHref } from '../i18n';
+import { useTranslations } from '../i18n';
 import { site } from '../site';
 import type { Locale } from '../site';
 
@@ -10,52 +10,22 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
-
-const links = [
-  { href: whatsappHref(lang), label: site.whatsappDisplay },
-  { href: mailtoHref(lang), label: t.footer.email },
-  { href: site.linkedin, label: 'LinkedIn' },
-].filter((item) => item.href.length > 0);
 ---
 
-<footer class="wrap">
-  <div class="bar">
-    <p>© {year} {site.brand}</p>
-    <ul>
-      {links.map((item) => (
-        <li><a href={item.href} rel={item.href.startsWith('https://www.linkedin') ? 'me' : undefined}>{item.label}</a></li>
-      ))}
-    </ul>
+<!-- Los enlaces de contacto viven en la sección Contacto; el pie solo firma. -->
+<footer>
+  <div class="wrap bar">
+    <p class="muted">© {year} {site.author} · {t.footer.rights}</p>
   </div>
 </footer>
 
 <style>
+  footer {
+    border-top: 1px solid var(--line-soft);
+  }
+
   .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 2rem 3rem;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: var(--fs-small);
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
+    padding-block: 1.75rem 2.5rem;
+    font-size: 0.8125rem;
   }
 </style>

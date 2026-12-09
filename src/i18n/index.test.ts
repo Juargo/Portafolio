@@ -1,3 +1,4 @@
+import { site } from '../site';
 import { describe, expect, it } from 'vitest';
 import { mailtoHref, whatsappHref } from './index';
 
@@ -20,5 +21,11 @@ describe('whatsappHref', () => {
   it('opens a chat with the site number and a prefilled greeting in each language', () => {
     expect(whatsappHref('es')).toBe('https://wa.me/56945581138?text=Hola%20Jorge%2C%20');
     expect(whatsappHref('en')).toBe('https://wa.me/56945581138?text=Hi%20Jorge%2C%20');
+  });
+});
+
+describe('site.whatsappDisplay', () => {
+  it('shows the same number the WhatsApp link uses', () => {
+    expect(site.whatsappDisplay.replace(/\D/g, '')).toBe(site.whatsapp);
   });
 });

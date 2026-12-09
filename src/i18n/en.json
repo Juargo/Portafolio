@@ -32,6 +32,7 @@
     "title": "Technology for your home and business.",
     "lede": "Cameras, wifi, computers and websites. I come to your home or business, get everything working and explain it all.",
     "cta": "Message me on WhatsApp",
+    "numero": "Or text me at",
     "ctaSecondary": "See the services",
     "logoAlt": "Logo: Jorge Tech solves it"
   },
@@ -167,6 +168,7 @@
     "title": "What do you need solved?",
     "texto": "Tell me what you need and I'll reply with the next steps. I serve homes and businesses in Santiago.",
     "cta": "Message me on WhatsApp",
+    "numero": "Or text me at",
     "redes": "Find me on",
     "correo": "Email"
   },

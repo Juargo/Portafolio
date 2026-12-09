@@ -1,0 +1,32 @@
+---
+import { whatsappHref } from '../i18n';
+import { site } from '../site';
+import type { Locale } from '../site';
+
+interface Props {
+  lang: Locale;
+  label: string;
+}
+
+const { lang, label } = Astro.props;
+---
+
+<!-- El número va dentro del botón: quien no sepa usar el enlace igual puede agregarlo a mano. -->
+<a class="btn whatsapp" href={whatsappHref(lang)}>
+  <span>{label}</span>
+  <span class="numero">{site.whatsappDisplay}</span>
+</a>
+
+<style>
+  .whatsapp {
+    flex-direction: column;
+    gap: 0.125rem;
+    text-align: center;
+  }
+
+  .numero {
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+</style>

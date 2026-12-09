@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import TechIcon from './TechIcon.astro';
-import { useTranslations, mailtoHref, whatsappHref } from '../i18n';
+import { useTranslations, mailtoHref } from '../i18n';
+import WhatsappButton from './WhatsappButton.astro';
 import logo from '../assets/images/logo.png';
 import { site } from '../site';
 import type { Locale } from '../site';
@@ -16,9 +17,6 @@ const { lang, variant = 'servicios' } = Astro.props;
 const t = useTranslations(lang);
 const servicios = variant === 'servicios';
 const texto = servicios ? t.contacto.texto : t.contactoPerfil.texto;
-const cta = servicios
-  ? { href: whatsappHref(lang), label: t.contacto.cta }
-  : { href: mailtoHref(lang), label: t.contactoPerfil.cta };
 
 // Una red sin URL en site.ts no se muestra.
 const redes = [
@@ -31,9 +29,12 @@ const redes = [
   <div class="stack invitacion">
     <p class="lede">{texto}</p>
     <div>
-      <a class="btn" href={cta.href}>{cta.label}</a>
+      {servicios ? (
+        <WhatsappButton lang={lang} label={t.contacto.cta} />
+      ) : (
+        <a class="btn" href={mailtoHref(lang)}>{t.contactoPerfil.cta}</a>
+      )}
     </div>
-    {servicios && <p class="numero">{t.contacto.numero} <strong>{site.whatsappDisplay}</strong></p>}
   </div>
   <div class="lado">
     {servicios && <Image class="logo" src={logo} alt={t.hero.logoAlt} widths={[120, 170, 340]} sizes="(max-width: 48rem) 7.5rem, 10.625rem" />}
@@ -62,11 +63,6 @@ const redes = [
 </div>
 
 <style>
-  /* El número no se corta en dos líneas. */
-  .numero strong {
-    white-space: nowrap;
-  }
-
   .contacto {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

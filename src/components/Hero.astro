@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { useTranslations, whatsappHref } from '../i18n';
-import { site } from '../site';
+import { useTranslations } from '../i18n';
+import WhatsappButton from './WhatsappButton.astro';
 import logo from '../assets/images/logo.png';
 import type { Locale } from '../site';
 
@@ -20,10 +20,9 @@ const t = useTranslations(lang);
       <h1>{t.hero.title}</h1>
       <p class="lede">{t.hero.lede}</p>
       <div class="actions">
-        <a class="btn" href={whatsappHref(lang)}>{t.hero.cta}</a>
+        <WhatsappButton lang={lang} label={t.hero.cta} />
         <a class="btn-quiet" href="#servicios">{t.hero.ctaSecondary}</a>
       </div>
-      <p class="numero">{t.hero.numero} <strong>{site.whatsappDisplay}</strong></p>
     </div>
     <div class="logo">
       <Image
@@ -39,11 +38,6 @@ const t = useTranslations(lang);
 </section>
 
 <style>
-  /* El número no se corta en dos líneas. */
-  .numero strong {
-    white-space: nowrap;
-  }
-
   /* El logo de la tarjeta, gigante, a la derecha: se mete un poco bajo el texto
      sin taparlo. En pantallas angostas va arriba y centrado. */
   .layout {

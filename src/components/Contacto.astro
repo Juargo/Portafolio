@@ -33,6 +33,7 @@ const redes = [
     <div>
       <a class="btn" href={cta.href}>{cta.label}</a>
     </div>
+    {servicios && <p class="numero">{t.contacto.numero} <strong>{site.whatsappDisplay}</strong></p>}
   </div>
   <div class="lado">
     {servicios && <Image class="logo" src={logo} alt={t.hero.logoAlt} widths={[120, 170, 340]} sizes="(max-width: 48rem) 7.5rem, 10.625rem" />}
@@ -61,6 +62,11 @@ const redes = [
 </div>
 
 <style>
+  /* El número no se corta en dos líneas. */
+  .numero strong {
+    white-space: nowrap;
+  }
+
   .contacto {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

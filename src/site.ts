@@ -10,6 +10,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/jorge-retamal-aburto-a9552060/',
   /** Número de WhatsApp en formato internacional, sin `+` ni espacios (lo pide wa.me). */
   whatsapp: '56945581138',
+  /** El mismo número, escrito para leerlo, para quien prefiera agregarlo a mano. */
+  whatsappDisplay: '+56 9 4558 1138',
 } as const;
 
 /** Tecnologías del hero (Reunión 011): las que ya figuran en el servicio y en las skills. */
